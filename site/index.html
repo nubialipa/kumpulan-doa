@@ -557,6 +557,9 @@ function renderBeranda() {
     </button>`).join("");
   layar.innerHTML = `
     <div class="grid">${kotak}
+      <button class="sel-grid" data-nav="1" data-href="hilyah/" type="button">
+        <span class="ikon">📖</span><span>Adab Penuntut Ilmu</span>
+      </button>
       <button class="sel-grid" data-nav="1" data-go="#/panduan" type="button">
         <span class="ikon">i</span><span>Panduan</span>
       </button>
@@ -658,6 +661,7 @@ function pilihAwal() {
 function bukaFokus() {
   const el = document.activeElement;
   if (el && el.dataset && el.dataset.go) go(el.dataset.go);
+  else if (el && el.dataset && el.dataset.href) location.href = el.dataset.href;
 }
 function pindahFokus(arah) {
   const list = daftarNav();
@@ -691,7 +695,9 @@ document.addEventListener("keydown", (e) => {
 // Klik baris/kartu juga bisa dibuka
 document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-go]");
-  if (el && el.dataset.go) go(el.dataset.go);
+  if (el && el.dataset.go) { go(el.dataset.go); return; }
+  const tautan = e.target.closest("[data-href]");
+  if (tautan && tautan.dataset.href) location.href = tautan.dataset.href;
 });
 
 window.addEventListener("hashchange", render);
