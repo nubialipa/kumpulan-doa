@@ -25,8 +25,17 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Susun artifact (situs utama + /hilyah/)
+        run: |
+          set -euo pipefail
+          rm -rf _pages
+          mkdir -p _pages/hilyah
+          cp -R site/. _pages/
+          cp -R site-hilyah/. _pages/hilyah/
+          test -f _pages/index.html
+          test -f _pages/hilyah/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _pages
       - id: deployment
         uses: actions/deploy-pages@v4
