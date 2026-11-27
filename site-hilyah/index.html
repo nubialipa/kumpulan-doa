@@ -9,411 +9,645 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --latar: #f6f3ec;
-    --kartu: #ffffff;
-    --teks: #1f2a24;
-    --redup: #5d6b63;
-    --garis: #ddd6c6;
-    --hijau: #1f6b4f;
-    --hijau-muda: #e3f1ea;
-    --emas: #a8761a;
+    --latar: #f6f3ec; --kartu: #ffffff; --teks: #1f2a24; --redup: #5d6b63;
+    --garis: #ddd6c6; --hijau: #1f6b4f; --hijau-muda: #e3f1ea; --emas: #8a5d0f;
+    --emas-muda: #fbf1da; --merah: #9a3412; --merah-muda: #fdece3; --biru-muda: #e8eef8; --biru: #28508f;
+    --arab-ukuran: 26px;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --latar: #121a16; --kartu: #1b2620; --teks: #ecf2ee; --redup: #a3b3aa;
-      --garis: #2f3f36; --hijau: #5fcf9f; --hijau-muda: #1d3329; --emas: #e0b04e;
+      --latar: #121a16; --kartu: #1b2620; --teks: #ecf2ee; --redup: #a3b3aa; --garis: #2f3f36;
+      --hijau: #5fcf9f; --hijau-muda: #1d3329; --emas: #e0b04e; --emas-muda: #33290f;
+      --merah: #f0a074; --merah-muda: #3a2218; --biru-muda: #1c2740; --biru: #8fb2ee;
     }
   }
   :root[data-theme="dark"] {
-    --latar: #121a16; --kartu: #1b2620; --teks: #ecf2ee; --redup: #a3b3aa;
-    --garis: #2f3f36; --hijau: #5fcf9f; --hijau-muda: #1d3329; --emas: #e0b04e;
+    --latar: #121a16; --kartu: #1b2620; --teks: #ecf2ee; --redup: #a3b3aa; --garis: #2f3f36;
+    --hijau: #5fcf9f; --hijau-muda: #1d3329; --emas: #e0b04e; --emas-muda: #33290f;
+    --merah: #f0a074; --merah-muda: #3a2218; --biru-muda: #1c2740; --biru: #8fb2ee;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--latar); color: var(--teks);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    line-height: 1.6;
-  }
+  body { margin: 0; background: var(--latar); color: var(--teks);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.6; }
   .wadah { max-width: 760px; margin: 0 auto; padding: 0 16px 48px; }
-  header.atas { padding: 28px 0 8px; text-align: center; }
-  header.atas .judul-arab { font-family: "Amiri", serif; font-size: 34px; color: var(--hijau); margin: 0; direction: rtl; }
+  button { font: inherit; }
+  a { color: var(--hijau); }
+
+  header.atas { padding: 26px 0 8px; text-align: center; }
+  header.atas .judul-arab { font-family: "Amiri", serif; font-size: 34px; color: var(--hijau); margin: 0; }
   header.atas h1 { font-size: 22px; margin: 4px 0 2px; }
   header.atas p { margin: 0; color: var(--redup); font-size: 14px; }
-  .alat { position: sticky; top: 0; background: var(--latar); padding: 10px 0; z-index: 5; display: flex; gap: 8px; }
-  .alat input {
-    flex: 1; padding: 10px 12px; font: inherit; font-size: 15px;
-    border: 1px solid var(--garis); border-radius: 8px; background: var(--kartu); color: var(--teks);
-  }
-  .alat button {
-    padding: 0 12px; font: inherit; font-size: 13px; border: 1px solid var(--garis);
-    background: var(--kartu); color: var(--teks); border-radius: 8px; cursor: pointer;
-  }
-  .progres { font-size: 13px; color: var(--redup); margin: 4px 0 12px; }
-  .bab { font-size: 13px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--emas); margin: 22px 0 8px; }
+  .cakupan { margin: 14px 0; padding: 10px 12px; border-radius: 8px; background: var(--emas-muda);
+    border: 1px solid var(--emas); font-size: 13.5px; }
+  .cakupan b { color: var(--emas); }
+  .verifikasi { margin: 0 0 12px; font-size: 13px; color: var(--redup); }
+  .verifikasi summary { cursor: pointer; font-weight: 700; color: var(--teks); }
+  .verifikasi ul { margin: 6px 0 0; padding-left: 20px; }
+
+  .alat { position: sticky; top: 0; background: var(--latar); padding: 10px 0; z-index: 5; display: flex; gap: 8px; flex-wrap: wrap; }
+  .alat input { flex: 1 1 200px; padding: 10px 12px; font-size: 15px; border: 1px solid var(--garis);
+    border-radius: 8px; background: var(--kartu); color: var(--teks); font-family: inherit; }
+  .btn { padding: 9px 12px; font-size: 13px; border: 1px solid var(--garis); background: var(--kartu);
+    color: var(--teks); border-radius: 8px; cursor: pointer; }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 6px; }
+  .chips a { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: var(--hijau-muda);
+    color: var(--hijau); text-decoration: none; border: 1px solid var(--garis); }
+  .progres { font-size: 13px; color: var(--redup); margin: 4px 0 8px; }
+  .bab { font-size: 13px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--emas); margin: 22px 0 8px; }
 
   details.adab { background: var(--kartu); border: 1px solid var(--garis); border-radius: 10px; margin-bottom: 10px; }
-  details.adab > summary {
-    list-style: none; cursor: pointer; padding: 12px 14px; display: flex; align-items: center; gap: 12px;
-  }
+  details.adab > summary { list-style: none; cursor: pointer; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
   details.adab > summary::-webkit-details-marker { display: none; }
-  .no {
-    flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
-    background: var(--hijau-muda); color: var(--hijau); font-weight: 700;
-    display: grid; place-items: center; font-size: 14px;
-  }
+  .no { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--hijau-muda); color: var(--hijau);
+    font-weight: 700; display: grid; place-items: center; font-size: 14px; }
   .judul-blok { flex: 1; min-width: 0; }
   .judul-blok .id { font-weight: 700; font-size: 16px; }
   .judul-blok .ar { font-family: "Amiri", serif; font-size: 19px; color: var(--redup); direction: rtl; text-align: right; }
-  .centang { font-size: 18px; color: var(--hijau); }
-  .isi { padding: 0 14px 14px; border-top: 1px solid var(--garis); }
-  .label { font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--hijau); margin: 14px 0 4px; }
-  .kutipan { margin: 10px 0; padding: 10px 12px; background: var(--hijau-muda); border-radius: 8px; }
-  .kutipan .arab { font-family: "Amiri", serif; direction: rtl; text-align: right; font-size: 25px; line-height: 2; margin: 0; }
-  .kutipan .latin { font-style: italic; margin: 4px 0 0; font-size: 14px; }
-  .kutipan .arti { margin: 4px 0 0; font-size: 14px; }
+  .centang { font-size: 18px; color: var(--hijau); min-width: 14px; }
+  .isi-wadah { padding: 0 14px 14px; border-top: 1px solid var(--garis); }
+
+  /* ---- Blok isi (dipakai daftar dan mode baca) ---- */
+  .blok { margin-top: 14px; }
+  .label { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; }
+  .l-kitab { background: var(--hijau-muda); color: var(--hijau); }
+  .l-draf { background: var(--biru-muda); color: var(--biru); }
+  .l-ringkas { background: var(--emas-muda); color: var(--emas); }
+  .l-praktik { background: var(--merah-muda); color: var(--merah); }
+  .kutipan { margin: 8px 0; padding: 10px 12px; border: 1px solid var(--garis); border-right: 4px solid var(--hijau); border-radius: 8px; }
+  .kutipan .arab { font-family: "Amiri", serif; direction: rtl; text-align: right; font-size: var(--arab-ukuran);
+    line-height: 2.05; margin: 0; }
   .kutipan .sumber { font-size: 12px; color: var(--redup); margin-top: 4px; }
-  .isi p, .isi li { font-size: 14.5px; margin: 4px 0; }
-  .isi ul { padding-left: 20px; margin: 4px 0; }
-  .praktik {
-    margin-top: 12px; padding: 10px 12px; border-left: 4px solid var(--emas);
-    background: var(--latar); border-radius: 0 8px 8px 0;
-  }
-  .praktik b { color: var(--emas); }
-  .tandai {
-    margin-top: 12px; padding: 9px 14px; font: inherit; font-size: 14px; font-weight: 700;
-    background: var(--hijau); color: #fff; border: 0; border-radius: 8px; cursor: pointer;
-  }
+  .draf { margin-top: 8px; padding: 8px 10px; background: var(--biru-muda); border-radius: 6px; }
+  .draf .k { font-size: 11px; font-weight: 700; color: var(--biru); text-transform: uppercase; letter-spacing: .4px; }
+  .draf p { margin: 2px 0 6px; font-size: 14.5px; }
+  .draf p.la { font-style: italic; }
+  .isi-wadah p, .isi-wadah li { font-size: 14.5px; margin: 4px 0; }
+  ul.poin { padding-left: 20px; margin: 4px 0; }
+  .dasar { font-size: 12.5px; color: var(--redup); border-left: 3px solid var(--garis); padding-left: 8px; margin: 8px 0; }
+  .coba { margin-top: 10px; padding: 10px 12px; border-left: 4px solid var(--emas); background: var(--latar); border-radius: 0 8px 8px 0; }
+  .coba b { color: var(--emas); }
+  .perlu { margin-top: 12px; padding: 8px 12px; background: var(--merah-muda); border: 1px dashed var(--merah); border-radius: 8px; font-size: 13px; }
+  .perlu b { color: var(--merah); }
+  .perlu ul { margin: 4px 0 0; padding-left: 18px; }
+  .tandai { margin-top: 12px; padding: 9px 14px; font-size: 14px; font-weight: 700; background: var(--hijau); color: #fff;
+    border: 0; border-radius: 8px; cursor: pointer; }
   :root[data-theme="dark"] .tandai, :root:not([data-theme="light"]) .tandai { color: #0b1a13; }
   .tandai[aria-pressed="true"] { background: var(--hijau-muda); color: var(--hijau); border: 1px solid var(--hijau); }
   .hal { font-size: 12px; color: var(--redup); margin-top: 10px; }
+  .tautan-baca { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 700; }
   .kosong { text-align: center; color: var(--redup); padding: 24px 0; }
+
+  /* ---- Mode baca ---- */
+  .baca-atas { position: sticky; top: 0; background: var(--latar); padding: 10px 0; z-index: 5; border-bottom: 1px solid var(--garis); }
+  .baca-nav { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+  .baca-nav .tengah { font-size: 12.5px; color: var(--redup); text-align: center; flex: 1; }
+  .baca-opsi { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; font-size: 13px; }
+  .baca-opsi label { display: inline-flex; align-items: center; gap: 4px; }
+  .baca-judul { text-align: center; margin: 18px 0 4px; }
+  .baca-judul .ar { font-family: "Amiri", serif; font-size: 30px; color: var(--hijau); direction: rtl; }
+  .baca-judul .id { font-size: 19px; font-weight: 700; }
+  .baca-judul .bb { font-size: 12.5px; color: var(--redup); }
+  .mode-baca .isi-wadah { border-top: 0; padding: 0; }
+  .mode-baca .kutipan .arab { font-size: var(--arab-ukuran); line-height: 2.3; }
+  .mode-baca .isi-wadah p, .mode-baca .isi-wadah li { font-size: 16px; line-height: 1.75; }
+  .mode-baca .draf p { font-size: 16px; }
+  .sembunyi-la .draf .blok-la, .sembunyi-arti .draf .blok-arti { display: none; }
+  .sembunyi-la.sembunyi-arti .draf { display: none; }
+
   footer.kaki { margin-top: 28px; font-size: 12.5px; color: var(--redup); border-top: 1px solid var(--garis); padding-top: 14px; }
+  footer.kaki p { margin: 6px 0; }
 </style>
 </head>
 <body>
-<div class="wadah">
-  <header class="atas">
-    <p class="judul-arab" lang="ar">حِلْيَةُ طَالِبِ الْعِلْمِ</p>
-    <h1>Adab Penuntut Ilmu</h1>
-    <p>Hilyah Thalib al-'Ilm, Bakr bin Abdullah Abu Zaid. Arab, transliterasi, terjemahan, dan penerapan sehari-hari.</p>
-  </header>
-
-  <div class="alat">
-    <input id="cari" type="search" placeholder="Cari adab (mis. sabar, niat, sederhana)" aria-label="Cari adab">
-    <button id="btn-buka" type="button">Buka semua</button>
-  </div>
-  <div class="progres" id="progres"></div>
-  <div id="daftar"></div>
-
-  <footer class="kaki">
-    Ringkasan dan penerapan ditulis ulang dengan kata sendiri, bukan terjemahan kata per kata dari kitab. Kutipan Arab diambil dari kitab (cetakan Muassasah ar-Risalah, 1422 H). Transliterasi dan terjemahan di sini adalah draf: cocokkan dengan teks kitab, mushaf, atau ustadz sebelum dihafalkan atau dibagikan. Nomor halaman mengacu pada nomor cetak di kitab.
-  </footer>
-</div>
+<div class="wadah" id="app"></div>
 
 <script>
-/* Setiap adab: no, bab, ar (judul Arab), id (judul Indonesia), ringkas, kutipan[], penerapan[], coba, hal */
+/* =========================================================
+   DATA — pembelajaran PILIHAN dari kitab Hilyah Thalib al-'Ilm.
+   Baru mencakup sebagian: hlm. 9–26 (nomor cetak kitab).
+   Pemisahan sumber di setiap adab:
+     judul/kutipan  = teks kitab (Arab)
+     la, arti       = transliterasi & terjemahan (draf penyusun)
+     intisari       = ringkasan penyusun yang setia pada kitab
+     penerapan/coba = usulan penyusun, BUKAN dari kitab
+     perlu          = hal yang belum dapat dipastikan
+   ========================================================= */
 const BAB = {
-  1: "Bab 1. Adab penuntut ilmu terhadap dirinya",
-  2: "Bab 2. Cara menuntut ilmu"
+  1: "Bab 1. Adab penuntut ilmu terhadap dirinya (آدَابُ الطَّالِبِ فِي نَفْسِهِ)",
+  2: "Bab 2. Cara menuntut ilmu (كَيْفِيَّةُ الطَّلَبِ وَالتَّلَقِّي)"
 };
 
 const ADAB = [
   {
-    no: 1, bab: 1, ar: "الْعِلْمُ عِبَادَةٌ", id: "Ilmu adalah ibadah", hal: "9-11",
-    ringkas: "Belajar bukan sekadar urusan nilai dan gelar. Ia ibadah, jadi ia butuh dua syarat: niat yang ikhlas karena Allah, dan cinta kepada Allah serta Rasul-Nya yang diwujudkan dengan mengikuti sunnahnya. Pengarang mengingatkan bahwa riya, ingin dipuji, ingin tenar, atau mengejar jabatan dan harta bisa merusak niat itu.",
+    no: 1, bab: 1, ar: "الْعِلْمُ عِبَادَةٌ", id: "Ilmu adalah ibadah", hal: "9–11",
     kutipan: [
-      { ar: "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ", la: "Innamal a'malu binniyyat.", arti: "Sesungguhnya amal itu tergantung niatnya.", sumber: "Hadits (HR. Bukhari dan Muslim)" },
-      { ar: "قُلْ إِن كُنتُمْ تُحِبُّونَ اللَّهَ فَاتَّبِعُونِي يُحْبِبْكُمُ اللَّهُ وَيَغْفِرْ لَكُمْ ذُنُوبَكُمْ", la: "Qul in kuntum tuhibbunallaha fattabi'uni yuhbibkumullahu wa yaghfir lakum dzunubakum.", arti: "Katakanlah: Jika kamu mencintai Allah, ikutilah aku, niscaya Allah mencintaimu dan mengampuni dosa-dosamu.", sumber: "QS. Ali 'Imran: 31" }
+      { h: 9, ar: "وَمَا أُمِرُوا إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ حُنَفَاءَ", la: "Wa ma umiru illa liya'budullaha mukhlishina lahud dina hunafa'.", arti: "Padahal mereka tidak diperintah kecuali untuk menyembah Allah dengan memurnikan (ketaatan) agama bagi-Nya, dengan lurus (hunafa').", sumber: "Ayat. Kitab mengutip sampai ‘hunafa'’ lalu menulis ‘al-ayah’. Nomor ayat (QS. Al-Bayyinah: 5) tambahan penyusun." },
+      { h: 9, ar: "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ", la: "Innamal a'malu binniyyat.", arti: "Sesungguhnya amal-amal itu (tergantung) niat.", sumber: "‘Hadits masyhur dari Amirul Mukminin Umar bin Al-Khaththab’ (kitab menulis ‘al-hadits’ untuk menandai lanjutannya; perawi tidak disebut)." },
+      { h: 11, ar: "مَا عَالَجْتُ شَيْئًا أَشَدَّ عَلَيَّ مِنْ نِيَّتِي", la: "Ma 'alajtu syai'an asyadda 'alayya min niyyati.", arti: "Tidak ada sesuatu yang kuhadapi/kuusahakan yang lebih berat bagiku daripada niatku.", sumber: "Ucapan Sufyan Ats-Tsauri, dikutip kitab." },
+      { h: 11, ar: "قُلْ إِن كُنتُمْ تُحِبُّونَ اللَّهَ فَاتَّبِعُونِي يُحْبِبْكُمُ اللَّهُ وَيَغْفِرْ لَكُمْ ذُنُوبَكُمْ", la: "Qul in kuntum tuhibbunallaha fattabi'uni yuhbibkumullahu wa yaghfir lakum dzunubakum.", arti: "Katakanlah: Jika kamu mencintai Allah, ikutilah aku, niscaya Allah mencintaimu dan mengampuni dosa-dosamu.", sumber: "Ayat (kitab). Nomor ayat (QS. Ali 'Imran: 31) tambahan penyusun." }
     ],
+    intisari: [
+      "Pengarang menyebut ini ‘pokok’ seluruh kitab: ilmu adalah ibadah. Ia mengutip ucapan sebagian ulama: ilmu adalah ‘shalat batin (sirr) dan ibadah hati’.",
+      "Karena ibadah, ada syarat. Pertama, ikhlas niat karena Allah. Jika ilmu kehilangan ikhlas, ia berpindah dari ketaatan paling utama ke pelanggaran yang paling hina. Tidak ada yang menghancurkan ilmu seperti riya, dan seperti tasmi' (berkata supaya didengar: ‘aku telah berilmu dan menghafal’).",
+      "Pengarang meminta penuntut ilmu membersihkan niat dari hal yang mengotorinya: cinta tampil, ingin mengungguli teman sebaya, menjadikan ilmu tangga menuju jabatan, harta, pengagungan, popularitas, pujian, atau untuk memalingkan wajah manusia kepadanya. Menurut pengarang, hal-hal itu merusak niat dan menghilangkan berkah ilmu.",
+      "Kedua, mahabbah (cinta) kepada Allah dan Rasul-Nya ﷺ. Pengarang menyebutnya ‘sifat yang menghimpun kebaikan dunia dan akhirat’, dan mewujudkannya dengan murni mengikuti (mutaba'ah) serta menelusuri jejak Nabi yang terjaga dari salah (ma'shum)."
+    ],
+    dasar: "Hlm. 9–11: syarat ibadah = ikhlas niat dan cinta Allah-Rasul-Nya; riya dan tasmi' merusak ilmu.",
     penerapan: [
-      "Sebelum membuka buku atau memulai kuliah, ucapkan niat dalam hati: belajar untuk menghilangkan kebodohan dari diri sendiri dan bermanfaat bagi orang lain.",
-      "Waspadai dorongan memamerkan ilmu di media sosial atau di depan teman. Tanyakan: kalau tidak ada yang melihat, apakah aku tetap mau belajar?",
-      "Awali belajar dengan basmalah dan doa singkat memohon pemahaman."
+      "Sebelum belajar, berhenti sejenak dan luruskan niat: belajar karena Allah, bukan karena nilai atau pujian. (Dasar: ikhlas niat sebagai syarat pertama.)",
+      "Tahan diri dari berkata supaya didengar, misalnya memamerkan hafalan atau bacaan di depan teman atau di media sosial. (Dasar: larangan tasmi'.)",
+      "Kenali satu sunnah Nabi ﷺ yang terkait dengan apa yang sedang kamu pelajari dan ikuti. (Dasar: cinta Rasul dibuktikan dengan mutaba'ah.)"
     ],
-    coba: "Hari ini, sebelum belajar, berhenti 10 detik dan luruskan niat."
+    coba: "Hari ini, sebelum membuka buku, ucapkan niat dalam hati dan tanyakan: bila tidak ada yang tahu, apakah aku tetap mau belajar?",
+    perlu: ["Terjemahan ‘ma 'alajtu’ (Sufyan Ats-Tsauri) belum ditinjau ahli bahasa."]
   },
   {
-    no: 2, bab: 1, ar: "كُنْ عَلَى جَادَّةِ السَّلَفِ الصَّالِحِ", id: "Ikuti jalan salafush shalih", hal: "12",
-    ringkas: "Jalan para sahabat dan generasi sesudahnya adalah jalan yang aman: berpegang pada sunnah, menjauhi debat kusir dan perdebatan yang hanya mencari menang, serta tidak larut dalam pembahasan yang menjauhkan dari amal.",
+    no: 2, bab: 1, ar: "كُنْ عَلَى جَادَّةِ السَّلَفِ الصَّالِحِ", id: "Berjalanlah di atas jalan salafush shalih", hal: "12",
     kutipan: [
-      { ar: "وَلَا تَتَّبِعُوا السُّبُلَ فَتَفَرَّقَ بِكُمْ عَنْ سَبِيلِهِ", la: "Wa la tattabi'us subula fatafarraqa bikum 'an sabilih.", arti: "Janganlah kamu mengikuti jalan-jalan (yang lain), karena jalan-jalan itu mencerai-beraikan kamu dari jalan-Nya.", sumber: "QS. Al-An'am: 153" }
+      { h: 12, ar: "وَلَا تَتَّبِعُوا السُّبُلَ فَتَفَرَّقَ بِكُمْ عَنْ سَبِيلِهِ", la: "Wa la tattabi'us subula fatafarraqa bikum 'an sabilih.", arti: "Dan janganlah kamu mengikuti jalan-jalan (yang lain) karena jalan-jalan itu mencerai-beraikan kamu dari jalan-Nya.", sumber: "Ayat (kitab). Nomor ayat (QS. Al-An'am: 153) tambahan penyusun." },
+      { h: 12, ar: "وَأَهْلُ السُّنَّةِ: نَقَاوَةُ الْمُسْلِمِينَ، وَهُمْ خَيْرُ النَّاسِ لِلنَّاسِ", la: "Wa ahlus sunnah: naqawatul muslimin, wa hum khairun nasi lin nas.", arti: "Ahlus sunnah adalah pilihan terbaik (naqawah) kaum muslimin, dan mereka sebaik-baik manusia bagi manusia.", sumber: "Ucapan Syaikhul Islam Ibnu Taimiyah (Minhajus Sunnah 5/158, menurut catatan kaki kitab)." }
     ],
+    intisari: [
+      "Pengarang menerangkan: jalan salafush shalih adalah jalan para sahabat dan orang-orang setelah mereka yang menelusuri jejak mereka dalam semua bab agama, seperti tauhid dan ibadah.",
+      "Cirinya menurut pengarang: berpegang pada atsar Rasulullah ﷺ, menerapkan sunnah-sunnah pada diri sendiri, meninggalkan jidal dan mira' (debat dan pertengkaran), tidak terjun ke ilmu kalam, serta menjauhi hal yang mendatangkan dosa dan menghalangi dari syariat.",
+      "Ia mengutip Adz-Dzahabi tentang Ad-Daraquthni yang sangat tidak menyukai ilmu kalam, lalu menutup dengan perintah: ‘Berpeganglah pada jalan itu’."
+    ],
+    dasar: "Hlm. 12: berpegang pada atsar Rasul ﷺ, menerapkan sunnah pada diri sendiri, meninggalkan jidal dan mira'.",
     penerapan: [
-      "Saat menemukan pendapat baru di internet, tanyakan dulu: siapa ulama yang mengatakannya, dan apa dalilnya?",
-      "Hindari berdebat panjang di kolom komentar. Kalau tujuan diskusi hanya menang, tinggalkan.",
-      "Punya guru atau rujukan tetap supaya tidak berpindah-pindah pendapat mengikuti selera."
+      "Saat menemukan pendapat agama baru, tanyakan dasarnya: adakah atsar dari Rasulullah ﷺ dan para sahabat? (Dasar: berpegang pada atsar.)",
+      "Bila diskusi mulai berubah jadi adu menang, akhiri dengan baik. (Dasar: tinggalkan jidal dan mira'.)",
+      "Pilih satu sunnah kecil yang belum rutin dan amalkan pada dirimu sendiri. (Dasar: ‘menerapkan sunnah pada dirimu’.)"
     ],
-    coba: "Pilih satu rujukan tepercaya (guru atau kitab) untuk topik yang sedang kamu pelajari."
+    coba: "Pilih satu sunnah yang belum rutin kamu amalkan dan kerjakan hari ini.",
+    perlu: ["Terjemahan ‘naqawah’ (pilihan/kemurnian) dan ‘jadah’ (jalan) belum ditinjau ahli bahasa."]
   },
   {
-    no: 3, bab: 1, ar: "مُلَازَمَةُ خَشْيَةِ اللَّهِ تَعَالَى", id: "Selalu takut kepada Allah", hal: "13-14",
-    ringkas: "Ilmu yang benar menumbuhkan rasa takut kepada Allah, baik saat sendirian maupun di keramaian. Orang berilmu tampak dari amalnya, bukan dari banyaknya hafalan. Ilmu yang memanggil untuk beramal harus dijawab.",
+    no: 3, bab: 1, ar: "مُلَازَمَةُ خَشْيَةِ اللَّهِ تَعَالَى", id: "Selalu takut kepada Allah (khasyyah)", hal: "13–14",
     kutipan: [
-      { ar: "أَصْلُ الْعِلْمِ خَشْيَةُ اللَّهِ", la: "Ashlul 'ilmi khasy-yatullah.", arti: "Pangkal ilmu adalah takut kepada Allah.", sumber: "Ucapan Imam Ahmad, dikutip dalam kitab" }
+      { h: 13, ar: "أَصْلُ الْعِلْمِ خَشْيَةُ اللَّهِ تَعَالَى", la: "Ashlul 'ilmi khasy-yatullahi ta'ala.", arti: "Pangkal ilmu adalah khasyyah (takut) kepada Allah Ta'ala.", sumber: "Ucapan Imam Ahmad, dikutip kitab." },
+      { h: 14, ar: "هَتَفَ الْعِلْمُ بِالْعَمَلِ، فَإِنْ أَجَابَهُ، وَإِلَّا ارْتَحَلَ", la: "Hataful 'ilmu bil 'amal, fa in ajabahu, wa illa irtahal.", arti: "Ilmu menyeru amal; jika (amal) menjawabnya, (ilmu itu tinggal); jika tidak, ia pergi.", sumber: "Riwayat Al-Khathib dari Ali bin Abi Thalib dengan sanad panjang; kitab menyuruh memeriksa sanadnya (cat. kaki 1, Lisan al-Mizan) dan menyebut lafaz serupa dari Sufyan Ats-Tsauri." }
     ],
+    intisari: [
+      "Pengarang meminta penuntut ilmu menghias lahir dan batin dengan khasyyah kepada Allah: menjaga syiar Islam, menampakkan dan menyebarkan sunnah dengan mengamalkannya dan mengajak kepadanya, serta menunjukkan jalan kepada Allah lewat ilmu, sikap (samt), dan amalnya.",
+      "Landasannya ucapan Imam Ahmad. Alasan pengarang: sebaik-baik makhluk adalah orang yang takut kepada Allah, dan yang takut kepada-Nya hanyalah orang berilmu; maka sebaik-baik makhluk adalah orang berilmu.",
+      "Ia menegaskan: orang berilmu tidak dihitung berilmu kecuali ia beramal, dan ia tidak beramal dengan ilmunya kecuali khasyyah melekat padanya. Untuk itu ia menukil kisah sanad Al-Khathib yang berujung pada ucapan ‘ilmu menyeru amal’."
+    ],
+    dasar: "Hlm. 13–14: orang berilmu tidak dihitung berilmu kecuali beramal; ilmu ‘menyeru’ amal.",
     penerapan: [
-      "Setelah tahu suatu hukum, langsung cari satu hal kecil yang bisa dipraktikkan hari itu.",
-      "Tetap jujur saat ujian, tugas, atau pekerjaan ketika tidak ada pengawas.",
-      "Jaga sikap yang sama di rumah dan di depan orang lain."
+      "Setelah mempelajari satu hal, tentukan satu bagian yang bisa langsung diamalkan hari itu. (Dasar: ilmu menyeru amal.)",
+      "Biasakan bersikap sama baik saat sendirian maupun di depan orang. (Dasar: khasyyah ‘fis sirri wal 'alan’.)",
+      "Jadikan sikap dan perbuatan sebagai bagian dari dakwah, bukan hanya kata-kata. (Dasar: ‘menunjukkan jalan kepada Allah dengan ilmu, samt, dan amal’.)"
     ],
-    coba: "Pilih satu ilmu yang sudah kamu tahu tapi belum diamalkan, lalu amalkan hari ini."
+    coba: "Pilih satu ilmu yang sudah kamu tahu tapi belum diamalkan, lalu amalkan hari ini.",
+    perlu: ["Keabsahan sanad riwayat Ali tidak dinilai di sini; kitab sendiri menyuruh memeriksanya."]
   },
   {
-    no: 4, bab: 1, ar: "دَوَامُ الْمُرَاقَبَةِ", id: "Merasa diawasi Allah", hal: "14",
-    ringkas: "Muraqabah berarti sadar bahwa Allah melihat kita di mana pun. Perjalanan seorang muslim kepada Tuhannya ditempuh dengan dua sayap, takut dan harap, seperti burung yang butuh dua sayap untuk terbang.",
+    no: 4, bab: 1, ar: "دَوَامُ الْمُرَاقَبَةِ", id: "Terus-menerus muraqabah kepada Allah", hal: "14",
     kutipan: [
-      { ar: "سَائِرًا إِلَى رَبِّكَ بَيْنَ الْخَوْفِ وَالرَّجَاءِ", la: "Sa'iran ila rabbika bainal khaufi war raja'.", arti: "Berjalan menuju Tuhanmu di antara rasa takut dan harap.", sumber: "Kalimat dari kitab" }
+      { h: 14, ar: "سَائِرًا إِلَى رَبِّكَ بَيْنَ الْخَوْفِ وَالرَّجَاءِ؛ فَإِنَّهُمَا لِلْمُسْلِمِ كَالْجَنَاحَيْنِ لِلطَّائِرِ", la: "Sa'iran ila rabbika bainal khaufi war raja'; fa innahuma lil muslimi kal janahaini lith tha'ir.", arti: "Berjalan menuju Tuhanmu di antara takut dan harap; sebab keduanya bagi seorang muslim seperti dua sayap bagi burung.", sumber: "Kalimat pengarang." },
+      { h: 14, ar: "فَأَقْبِلْ عَلَى اللَّهِ بِكُلِّيَّتِكَ، وَلْيَمْتَلِئْ قَلْبُكَ بِمَحَبَّتِهِ، وَلِسَانُكَ بِذِكْرِهِ", la: "Fa aqbil 'alallahi bikulliyyatik, wal yamtali' qalbuka bimahabbatih, wa lisanuka bidzikrih.", arti: "Maka hadapkanlah dirimu kepada Allah dengan seluruh dirimu; hendaklah hatimu penuh dengan cinta kepada-Nya, dan lisanmu dengan zikir kepada-Nya.", sumber: "Kalimat pengarang." }
     ],
+    intisari: [
+      "Pengarang meminta penuntut ilmu terus-menerus bermuraqabah kepada Allah, baik dalam sepi maupun terang-terangan, sambil berjalan kepada-Nya di antara takut (khauf) dan harap (raja'); keduanya diibaratkan dua sayap burung.",
+      "Ia melanjutkan: hadapkan diri kepada Allah sepenuhnya, penuhi hati dengan cinta kepada-Nya, lisan dengan zikir, serta bergembira dan bersuka cita dengan hukum dan hikmah-Nya."
+    ],
+    dasar: "Hlm. 14: muraqabah ‘fis sirri wal 'alan’; takut dan harap seperti dua sayap; lisan dengan zikir.",
     penerapan: [
-      "Sebelum mengambil keputusan kecil (membuka situs, membalas chat, menahan emosi), tanyakan: bagaimana kalau ini dilihat Allah?",
-      "Saat berbuat salah, jangan putus asa. Bertobat dan perbaiki, karena harapan adalah sayap yang satunya.",
-      "Isi jeda singkat harian (menunggu, di perjalanan) dengan zikir."
+      "Isi jeda singkat (menunggu, di perjalanan) dengan zikir pendek. (Dasar: ‘lisanuka bidzikrih’.)",
+      "Saat tergoda berbuat salah, ingat rasa takut; saat terlanjur, jangan putus asa dan kembali kepada-Nya. (Dasar: khauf dan raja' sebagai dua sayap.)",
+      "Terima aturan agama dengan hati lapang dan gembira, bukan sekadar terpaksa. (Dasar: ‘bergembira dengan hukum dan hikmah-Nya’.)"
     ],
-    coba: "Pasang pengingat di ponsel pada siang hari: \"Allah melihatku\"."
+    coba: "Pasang satu pengingat di siang hari berisi zikir pendek pilihanmu.",
+    perlu: []
   },
   {
-    no: 5, bab: 1, ar: "خَفْضُ الْجَنَاحِ وَنَبْذُ الْخُيَلَاءِ وَالْكِبْرِيَاءِ", id: "Rendah hati dan jauh dari sombong", hal: "14-15",
-    ringkas: "Penuntut ilmu perlu sabar, lemah lembut, dan tunduk kepada kebenaran. Kesombongan adalah penyakit yang paling cepat membuat orang berilmu terjatuh. Semakin bertambah ilmu seharusnya semakin rendah hati, bukan semakin merasa tinggi.",
+    no: 5, bab: 1, ar: "خَفْضُ الْجَنَاحِ وَنَبْذُ الْخُيَلَاءِ وَالْكِبْرِيَاءِ", id: "Rendah hati, jauh dari khuyala' dan sombong", hal: "14–16",
     kutipan: [
-      { ar: "الْعِلْمُ حَرْبٌ لِلْفَتَى الْمُتَعَالِي ... كَالسَّيْلِ حَرْبٌ لِلْمَكَانِ الْعَالِي", la: "Al-'ilmu harbun lil fatal muta'ali ... kas sailu harbun lil makanil 'ali.", arti: "Ilmu memusuhi pemuda yang congkak, seperti banjir yang memusuhi tempat yang tinggi.", sumber: "Syair yang dikutip dalam kitab" }
+      { h: 15, ar: "الْعِلْمُ حَرْبٌ لِلْفَتَى الْمُتَعَالِي / كَالسَّيْلِ حَرْبٌ لِلْمَكَانِ الْعَالِي", la: "Al-'ilmu harbun lil fatal muta'ali / kas sailu harbun lil makanil 'ali.", arti: "Ilmu memusuhi pemuda yang meninggikan diri, seperti banjir yang memusuhi tempat yang tinggi.", sumber: "Syair yang dikutip kitab tanpa nama penyair." },
+      { h: 16, ar: "كَذَلِكَ يَنْبَغِي لِلْعَبْدِ أَنْ يُزْرِيَ عَلَى نَفْسِهِ وَيَهْضِمَهَا", la: "Kadzalika yanbaghi lil 'abdi an yuzriya 'ala nafsihi wa yahdhimaha.", arti: "Demikianlah seharusnya seorang hamba merendahkan dan menekan dirinya.", sumber: "Komentar Adz-Dzahabi, dikutip kitab." }
     ],
+    intisari: [
+      "Pengarang meminta penuntut ilmu berhias dengan adab jiwa: ‘iffah, hilm, sabar, tawadhu' kepada kebenaran, ketenangan, wibawa, dan khafdhul janah (merendahkan sayap), serta menanggung kerendahan dalam belajar demi kemuliaan ilmu dan tunduk kepada kebenaran.",
+      "Ia memperingatkan lawan adab itu: khuyala' (kesombongan yang menampakkan diri), yang disebutnya nifaq dan kibriya'. Ia menyebut kisah Amr al-‘Ansi sebagai contoh betapa para salaf menjaga diri dari khuyala'.",
+      "Ia juga memperingatkan ‘penyakit para jabbar (orang yang sewenang-wenang)’, yaitu kibr. Disebut bahwa kibr, hirsh, dan hasad adalah dosa pertama yang mendurhakai Allah. Contohnya: meninggikan diri kepada guru, enggan mengambil faedah dari orang yang lebih rendah darimu, dan lalai beramal.",
+      "Pesannya: tetaplah ‘melekat ke tanah’, rendahkan dan tekan nafsumu, lawan ia ketika condong pada kesombongan, keangkuhan, cinta tampil, atau ‘ujub. Dengan itu, setiap kali ilmu atau kedudukan bertambah, engkau meraih kebahagiaan besar dan kedudukan yang diiri orang."
+    ],
+    dasar: "Hlm. 14–16: tanda kibr (meninggikan diri kepada guru, enggan belajar dari yang di bawahmu, lalai beramal) dan perintah merendahkan diri.",
     penerapan: [
-      "Akui dengan ringan kalau kamu salah atau belum tahu: \"Saya belum paham, bisa dijelaskan?\"",
-      "Jangan meremehkan teman atau adik kelas yang ilmunya di bawahmu.",
-      "Saat dikoreksi, ucapkan terima kasih dulu sebelum membela diri."
+      "Hormati guru: dengarkan sampai selesai, jangan menyela atau menunjukkan sikap meremehkan. (Dasar: kibr terhadap guru.)",
+      "Mau mengambil faedah dari adik kelas atau orang yang kedudukannya di bawahmu. (Dasar: ‘istinkaf’ dari yang lebih rendah.)",
+      "Saat prestasi atau ilmu bertambah, latih diri: ucapkan syukur, jangan pamer, dan waspadai ‘ujub. (Dasar: ‘setiap bertambah ilmu atau kedudukan, tetaplah merendah’.)"
     ],
-    coba: "Hari ini, ucapkan \"saya belum tahu\" satu kali tanpa gengsi."
+    coba: "Hari ini, minta masukan atau ilmu dari seseorang yang usianya atau kedudukannya di bawahmu.",
+    perlu: ["Makna ‘khuyala'’, ‘izra'’ dan ‘hadhm’ diterjemahkan secara ringkas; belum ditinjau ahli bahasa.", "Kisah Amr al-‘Ansi hanya disebut singkat; baca rinciannya langsung di kitab hlm. 14–15."]
   },
   {
-    no: 6, bab: 1, ar: "الْقَنَاعَةُ وَالزَّهَادَةُ", id: "Qana'ah dan zuhud", hal: "16-17",
-    ringkas: "Zuhud adalah menjauhi yang haram dan syubhat serta tidak menggantungkan hati pada apa yang dimiliki orang lain. Qana'ah adalah merasa cukup. Bukan berarti miskin atau malas bekerja: pengarang menegaskan hidup tetap seimbang dan menjaga kehormatan diri.",
+    no: 6, bab: 1, ar: "الْقَنَاعَةُ وَالزَّهَادَةُ", id: "Qana'ah dan zuhud", hal: "16–17",
     kutipan: [
-      { ar: "لَوْ أَوْصَى إِنْسَانٌ لِأَعْقَلِ النَّاسِ صُرِفَ إِلَى الزُّهَّادِ", la: "Law awsha insanun li a'qalin nas, shurifa ilaz zuhhad.", arti: "Seandainya seseorang berwasiat untuk orang paling berakal, wasiat itu diberikan kepada para ahli zuhud.", sumber: "Ucapan Imam Asy-Syafi'i, dikutip dalam kitab" }
+      { h: 16, ar: "الزُّهْدُ بِالْحَرَامِ، وَالِابْتِعَادُ عَنْ حِمَاهُ؛ بِالْكَفِّ عَنِ الْمُشْتَبِهَاتِ وَعَنِ التَّطَلُّعِ إِلَى مَا فِي أَيْدِي النَّاسِ", la: "Az-zuhdu bil haram, wal ibti'adu 'an himah; bil kaffi 'anil musytabihati wa 'anit tathallu'i ila ma fi aidin nas.", arti: "Zuhud terhadap yang haram dan menjauhi batas-batas (pagar)nya; yaitu dengan menahan diri dari perkara syubhat dan dari mengarahkan pandangan/harapan kepada apa yang ada di tangan orang lain.", sumber: "Definisi zuhud yang dikutip kitab (rujukan: Ta'limul Muta'allim, cat. kaki 2). Terjemahan perlu diperiksa, lihat catatan di bawah." },
+      { h: 16, ar: "لَوْ أَوْصَى إِنْسَانٌ لِأَعْقَلِ النَّاسِ، صُرِفَ إِلَى الزُّهَّادِ", la: "Law awsha insanun li a'qalin nas, shurifa ilaz zuhhad.", arti: "Seandainya seseorang berwasiat (harta) untuk orang yang paling berakal, wasiat itu diserahkan kepada para zuhud.", sumber: "Ucapan Imam Asy-Syafi'i, dikutip kitab." }
     ],
+    intisari: [
+      "Pengarang meminta penuntut ilmu berhias dengan qana'ah dan zuhud, lalu mengutip definisi zuhud (menahan diri dari yang haram, perkara syubhat, dan dari menengok apa yang ada di tangan orang) dan ucapan Asy-Syafi'i.",
+      "Ia menukil jawaban Muhammad bin Al-Hasan Asy-Syaibani ketika ditanya mengapa tidak menulis kitab tentang zuhud: ‘Aku telah menulis kitab tentang jual beli’. Maksudnya: orang zuhud adalah yang berhati-hati dari syubhat dan makruh dalam perdagangan, demikian pula dalam muamalah dan pekerjaan lainnya.",
+      "Karena itu hendaklah penuntut ilmu bersikap sedang dalam mencari penghidupan, dengan cara yang tidak mencemarkan dirinya, sehingga ia menjaga diri dan orang yang ia tanggung, dan tidak mendatangi tempat-tempat kehinaan.",
+      "Pengarang menutup dengan kisah gurunya, Muhammad Al-Amin Asy-Syinqithi, yang digambarkan hidup bersahaja dan menolak menukar akhirat dengan dunia atau menjual ilmu demi keuntungan duniawi."
+    ],
+    dasar: "Hlm. 16–17: zuhud = menjaga diri dari syubhat; penghidupan yang sedang, menjaga diri dan tanggungan, tidak masuk ke tempat kehinaan.",
     penerapan: [
-      "Tahan keinginan membeli barang hanya karena teman punya. Bedakan kebutuhan dan keinginan.",
-      "Cari rezeki yang halal dan bersih dari syubhat, sekecil apa pun penghasilannya.",
-      "Bersyukur atas yang ada sambil tetap berusaha memperbaiki diri."
+      "Periksa sumber penghasilan dan cara bertransaksi (jual beli, utang, kerja sambilan); jauhi yang syubhat. (Dasar: ‘kitab tentang jual beli’.)",
+      "Atur penghidupan secukupnya agar bisa menjaga diri dan orang yang kamu tanggung, tanpa merendahkan diri. (Dasar: ‘bersikap sedang dalam penghidupan’.)",
+      "Jaga pandangan dan harapan dari apa yang dimiliki orang lain, misalnya tidak mudah iri pada pamer harta. (Dasar: ‘at-tathallu' ila ma fi aidin nas’.)"
     ],
-    coba: "Tunda satu pembelian non-kebutuhan selama 24 jam."
+    coba: "Tinjau satu kebiasaan transaksimu (belanja, utang, jual beli) dan perbaiki satu bagian yang meragukan.",
+    perlu: ["Susunan kalimat ‘az-zuhdu bil haram’ dan makna ‘hima’ (batas/pagar) pada definisi zuhud belum dapat dipastikan; cocokkan dengan sumber aslinya (Ta'limul Muta'allim).", "Kitab tidak memberi definisi qana'ah secara terpisah; arti kata tidak ditambahkan di sini."]
   },
   {
-    no: 7, bab: 1, ar: "التَّحَلِّي بِرَوْنَقِ الْعِلْمِ", id: "Berhias dengan keindahan ilmu", hal: "17-18",
-    ringkas: "Keindahan ilmu terlihat dari sikap yang tenang, berwibawa, rendah hati, dan khusyuk. Hindari bercanda berlebihan, tertawa terbahak-bahak, dan obrolan yang menjatuhkan kehormatan di majelis ilmu. Orang yang banyak bicara mudah terpeleset.",
+    no: 7, bab: 1, ar: "التَّحَلِّي بِرَوْنَقِ الْعِلْمِ", id: "Berhias dengan keindahan (raunaq) ilmu", hal: "17–18",
     kutipan: [
-      { ar: "كَانُوا يَتَعَلَّمُونَ الْهَدْيَ كَمَا يَتَعَلَّمُونَ الْعِلْمَ", la: "Kanu yata'allamunal hadya kama yata'allamunal 'ilm.", arti: "Dahulu mereka mempelajari adab dan keteladanan sebagaimana mereka mempelajari ilmu.", sumber: "Ucapan Ibnu Sirin, dikutip dalam kitab" },
-      { ar: "وَمَنْ تَزَيَّنَ بِمَا لَيْسَ فِيهِ شَانَهُ اللَّهُ", la: "Wa man tazayyana bima laisa fihi syanahullah.", arti: "Siapa berhias dengan sesuatu yang tidak ada padanya, Allah akan memburukkannya.", sumber: "Ucapan Umar bin Al-Khaththab, dikutip dalam kitab" }
+      { h: 17, ar: "كَانُوا يَتَعَلَّمُونَ الْهَدْيَ كَمَا يَتَعَلَّمُونَ الْعِلْمَ", la: "Kanu yata'allamunal hadya kama yata'allamunal 'ilm.", arti: "Dahulu mereka mempelajari al-hady (tuntunan sikap dan perilaku yang baik) sebagaimana mereka mempelajari ilmu.", sumber: "Ucapan Ibnu Sirin, dikutip kitab." },
+      { h: 18, ar: "مَنْ أَكْثَرَ مِنْ شَيْءٍ عُرِفَ بِهِ", la: "Man aktsara min syai'in 'urifa bih.", arti: "Siapa memperbanyak sesuatu, ia dikenal dengannya.", sumber: "‘Wa qad qila’ (dikatakan), dikutip kitab." },
+      { h: 18, ar: "وَمَنْ تَزَيَّنَ بِمَا لَيْسَ فِيهِ شَانَهُ اللَّهُ", la: "Wa man tazayyana bima laisa fihi syanahullah.", arti: "Siapa berhias dengan sesuatu yang tidak ada padanya, Allah akan memburukkannya.", sumber: "Dari Amirul Mukminin Umar bin Al-Khaththab, dalam pembahasan peradilan, dikutip kitab." }
     ],
+    intisari: [
+      "Raunaq ilmu, menurut pengarang, adalah husnus samt (sikap/penampilan yang baik) dan al-hady ash-shalih, yaitu: ketenangan yang berkelanjutan (sakinah), wibawa, khusyuk, tawadhu', dan berpegang pada jalan yang terang; dengan memakmurkan lahir dan batin serta meninggalkan lawan-lawannya.",
+      "Pengarang mengutip Al-Khathib: pencari ilmu hadits harus menjauhi main-main, ‘abats, dan bersikap tidak pantas di majelis, termasuk bersenda gurau berlebihan, tertawa terbahak-bahak, dan kecanduan canda; sedangkan canda yang sedikit dan jarang yang tidak keluar dari batas adab dibolehkan. Canda yang berlebihan tercela dan menjatuhkan muru'ah.",
+      "Ia mengingatkan: siapa memperbanyak sesuatu, ia dikenal dengannya, maka jauhi ketergelinciran itu dalam majelis dan percakapanmu. Kitab juga menukil Al-Ahnaf bin Qais yang menjauhkan majelis mereka dari membicarakan perempuan dan makanan (hlm. 18)."
+    ],
+    dasar: "Hlm. 17–18: sakinah, wibawa, khusyuk, tawadhu'; canda berlebihan tercela; ‘siapa memperbanyak sesuatu, ia dikenal dengannya’.",
     penerapan: [
-      "Di kelas atau pengajian, duduk dengan tenang, simpan ponsel, dan hindari bercanda yang mengganggu.",
-      "Jangan berpura-pura paham atau sok alim. Berhias dengan sesuatu yang tidak kamu miliki justru memalukan.",
-      "Kurangi tertawa berlebihan dan obrolan yang tidak bermanfaat."
+      "Duduk tenang dan khusyuk di majelis ilmu; simpan ponsel agar tidak mengganggu ketenangan. (Dasar: sakinah, waqar, khusyuk.)",
+      "Bercanda secukupnya, tidak menjadi kebiasaan yang mendominasi. (Dasar: canda sedikit boleh, berlebihan tercela.)",
+      "Jangan berpura-pura paham atau memamerkan sesuatu yang tidak kamu miliki. (Dasar: ucapan Umar tentang berhias dengan yang tidak ada.)"
     ],
-    coba: "Pada pertemuan belajar berikutnya, simpan ponsel dalam mode senyap di dalam tas."
+    coba: "Di pertemuan belajar berikutnya, duduk tenang, ponsel disimpan, dan canda tetap sedikit dan sopan.",
+    perlu: ["‘Al-hady’ diterjemahkan sebagai ‘tuntunan sikap dan perilaku yang baik’; istilah ini belum ditinjau ahli bahasa.", "Kutipan Al-Ahnaf bin Qais hanya disebut ringkas; baca lengkap di kitab hlm. 18."]
   },
   {
-    no: 8, bab: 1, ar: "التَّحَلِّي بِالْمُرُوءَةِ", id: "Menjaga muru'ah (martabat diri)", hal: "19",
-    ringkas: "Muru'ah adalah akhlak mulia yang menjaga kehormatan: berwajah ramah, menyebarkan salam, tidak sombong, berani membela kebenaran, dan membersihkan diri dari kebiasaan buruk seperti pamer, rakus, dan meremehkan orang lain.",
+    no: 8, bab: 1, ar: "تَحَلَّ بِالْمُرُوءَةِ", id: "Berhiaslah dengan muru'ah", hal: "19",
     kutipan: [
-      { ar: "طَلَاقَةُ الْوَجْهِ وَإِفْشَاءُ السَّلَامِ", la: "Thalaqatul wajhi wa ifsya'us salam.", arti: "Wajah yang ramah dan menyebarkan salam.", sumber: "Disebut dalam kitab sebagai ciri muru'ah" }
+      { h: 19, ar: "مِنْ مَكَارِمِ الْأَخْلَاقِ، وَطَلَاقَةِ الْوَجْهِ، وَإِفْشَاءِ السَّلَامِ، وَتَحَمُّلِ النَّاسِ", la: "Min makarimil akhlaq, wa thalaqatil wajh, wa ifsya'is salam, wa tahammulin nas.", arti: "Yaitu dari akhlak-akhlak mulia, wajah yang ramah, menebarkan salam, dan bersabar menanggung (sikap) orang lain.", sumber: "Kalimat pengarang (rincian muru'ah)." }
     ],
+    intisari: [
+      "Pengarang merinci hal yang termasuk muru'ah: akhlak mulia, wajah ramah, menebarkan salam, menanggung orang lain, anfah (harga diri) tanpa kesombongan, ‘izzah (kemuliaan) tanpa kesewenang-wenangan, syahamah (keberanian/kesatriaan) tanpa fanatisme, dan hamiyyah (semangat membela) tanpa sifat jahiliah.",
+      "Ia memerintahkan menjauhi ‘khawarim al-muru'ah’ (hal yang merusak muru'ah) dalam tabiat, ucapan, atau perbuatan: pekerjaan hina atau kebiasaan buruk, seperti ‘ujub, riya, bathar, khuyala', merendahkan orang lain, dan mendatangi tempat-tempat yang menimbulkan keraguan (mawathin ar-raib)."
+    ],
+    dasar: "Hlm. 19: muru'ah mencakup wajah ramah, salam, menanggung orang; hindari ‘ujub, riya, meremehkan orang, tempat yang meragukan.",
     penerapan: [
-      "Mulai salam duluan kepada tetangga, guru, dan teman, juga kepada petugas kebersihan atau satpam.",
-      "Tersenyum saat bertemu orang, termasuk saat kamu sedang lelah.",
-      "Jaga kebersihan dan kerapian diri sebagai bagian dari menjaga martabat."
+      "Beri salam lebih dulu dan tampil dengan wajah ramah. (Dasar: thalaqatul wajh, ifsya'us salam.)",
+      "Bersabarlah menghadapi sikap orang lain, misalnya teman yang menyebalkan. (Dasar: tahammulin nas.)",
+      "Hindari tempat dan situasi yang mendatangkan keraguan. (Dasar: ghasyayan mawathinir raib.)"
     ],
-    coba: "Beri salam lebih dulu kepada tiga orang hari ini."
+    coba: "Beri salam lebih dulu kepada tiga orang hari ini, dengan wajah ramah.",
+    perlu: ["Terjemahan ‘anfah’, ‘syahamah’, ‘hamiyyah’, dan ‘bathar’ ringkas dan belum ditinjau ahli bahasa."]
   },
   {
-    no: 9, bab: 1, ar: "التَّمَتُّعُ بِخِصَالِ الرُّجُولَةِ", id: "Memiliki sifat kesatria", hal: "19",
-    ringkas: "Penuntut ilmu perlu keberanian dalam membela kebenaran, kesungguhan, dan kedermawanan dalam kebaikan. Jangan sampai ilmu terhambat karena lemah, tidak sabar, atau diam saat kebenaran seharusnya disampaikan.",
+    no: 9, bab: 1, ar: "التَّمَتُّعُ بِخِصَالِ الرُّجُولَةِ", id: "Memiliki sifat-sifat rujulah (kesatria)", hal: "19",
     kutipan: [
-      { ar: "الشَّجَاعَةُ وَالْبَذْلُ فِي سَبِيلِ الْمَعْرُوفِ", la: "Asy-syaja'ah wal badzlu fi sabilil ma'ruf.", arti: "Keberanian dan kemurahan hati di jalan kebaikan.", sumber: "Disebut dalam kitab" }
+      { h: 19, ar: "مِنَ الشَّجَاعَةِ، وَشِدَّةِ الْبَأْسِ فِي الْحَقِّ، وَمَكَارِمِ الْأَخْلَاقِ، وَالْبَذْلِ فِي سَبِيلِ الْمَعْرُوفِ", la: "Minasy syaja'ah, wa syiddatil ba'si fil haqq, wa makarimil akhlaq, wal badzli fi sabilil ma'ruf.", arti: "Yaitu dari keberanian, kuat/tegas dalam (membela) kebenaran, akhlak-akhlak mulia, dan berkorban di jalan kebaikan.", sumber: "Kalimat pengarang (rincian rujulah)." }
     ],
+    intisari: [
+      "Pengarang meminta penuntut ilmu memiliki sifat rujulah: keberanian, ketegasan dalam membela kebenaran, akhlak mulia, dan berkorban di jalan kebaikan.",
+      "Ia memperingatkan lawannya: lemah hati (dha'f al-ja'sy), sedikit sabar, dan lemah akhlak mulia. Menurutnya hal-hal ini ‘meremukkan ilmu’ dan ‘memotong lisan dari mengucapkan kebenaran’."
+    ],
+    dasar: "Hlm. 19: syaja'ah, tegas dalam kebenaran, badzl fi sabilil ma'ruf; kelemahan ‘memotong lisan dari mengucapkan kebenaran’.",
     penerapan: [
-      "Berani bertanya di kelas meski takut dianggap bodoh.",
-      "Berani menolak ajakan yang buruk dengan cara yang sopan.",
-      "Rajin membantu, misalnya meminjamkan catatan atau mengajari teman yang tertinggal."
+      "Berani menyampaikan kebenaran dengan sopan ketika memang perlu, termasuk bertanya di kelas. (Dasar: ‘lisan terpotong dari qaulatil haqq’.)",
+      "Latih sabar pada tugas atau materi yang panjang. (Dasar: ‘qillatush shabr’ disebut sebagai kelemahan.)",
+      "Berkorban untuk kebaikan, misalnya waktu atau tenaga membantu teman. (Dasar: ‘badzl fi sabilil ma'ruf’.)"
     ],
-    coba: "Bantu satu teman memahami pelajaran yang kamu kuasai."
+    coba: "Lakukan satu kebaikan yang menuntut sedikit pengorbanan (waktu, tenaga, atau uang).",
+    perlu: ["Klausa penutup kalimat peringatan (‘wa ta'khudz binashiyatihi ila khushumihi…’) belum dapat dipastikan maknanya, sehingga tidak diringkas di sini.", "‘Rujulah’ (kejantanan/kesatriaan) diterjemahkan ringkas; belum ditinjau ahli bahasa."]
   },
   {
-    no: 10, bab: 1, ar: "هَجْرُ التَّرَفُّهِ", id: "Meninggalkan hidup berlebihan", hal: "20-22",
-    ringkas: "Kemewahan melemahkan jiwa dan mengikat hati pada penampilan. Pengarang tidak melarang berpakaian rapi dan indah, tetapi mengingatkan agar pakaian tidak menjadi tujuan: pilih yang pantas dan sesuai tuntunan agar dihormati, bukan untuk pamer atau meniru kelompok yang bukan jalan kita.",
+    no: 10, bab: 1, ar: "هَجْرُ التَّرَفُّهِ", id: "Meninggalkan hidup berlebihan (tarafuh)", hal: "20–22",
     kutipan: [
-      { ar: "الْبَذَاذَةُ مِنَ الْإِيمَانِ", la: "Al-badzadzatu minal iman.", arti: "Kesederhanaan (dalam berpenampilan) termasuk bagian dari iman.", sumber: "Hadits, dikutip dalam kitab" },
-      { ar: "أُحِبُّ أَنْ أَنْظُرَ إِلَى الْقَارِئِ أَبْيَضَ الثِّيَابِ", la: "Uhibbu an anzhura ilal qari'i abyadhats tsiyab.", arti: "Aku suka melihat penuntut Al-Qur'an berpakaian putih (bersih dan rapi).", sumber: "Ucapan Umar bin Al-Khaththab, dikutip dalam kitab" }
+      { h: 20, ar: "الْبَذَاذَةُ مِنَ الْإِيمَانِ", la: "Al-badzadzatu minal iman.", arti: "Al-badzadzah (kesederhanaan/bersahaja dalam penampilan) termasuk iman.", sumber: "Hadits; kitab menyebut hadits ini sahih (cat. kaki 1)." },
+      { h: 20, ar: "وَإِيَّاكُمْ وَالتَّنَعُّمَ وَزِيَّ الْعَجَمِ", la: "Wa iyyakum wat tana'uma wa ziyyal 'ajam.", arti: "Jauhilah kemewahan dan cara berpakaian orang 'ajam (non-Arab).", sumber: "Dari wasiat Umar bin Al-Khaththab dalam suratnya yang masyhur. Kitab melanjutkan dengan ‘wa tama'daddu, wakhsyausyinu…’ yang tidak diterjemahkan di sini." },
+      { h: 21, ar: "أَحَبُّ إِلَيَّ أَنْ أَنْظُرَ الْقَارِئَ أَبْيَضَ الثِّيَابِ", la: "Ahabbu ilayya an anzhural qari'a abyadhats tsiyab.", arti: "Yang lebih kusukai adalah aku melihat al-qari' (pembaca/penuntut Al-Qur'an) berpakaian putih.", sumber: "Riwayat dari Umar bin Al-Khaththab (kitab menyebut ‘al-ma'tsur’). Penjelasan kitab: agar ia diagungkan di hati manusia sehingga kebenaran yang dibawanya pun diagungkan." }
     ],
+    intisari: [
+      "Pengarang melarang larut dalam tana'um (hidup nyaman dan mewah) dan rafahiyah; ia menyebut ‘al-badzadzah minal iman’ dan wasiat Umar.",
+      "Ia menyuruh menjauhi ‘kepalsuan gemerlap peradaban’ karena melembekkan tabiat, melemaskan saraf, dan mengikatmu dengan benang angan-angan sehingga sibuk berhias dalam pakaian. Meski hal-hal itu mungkin tidak haram atau makruh, belum tentu itulah sikap yang baik.",
+      "Pakaian, kata pengarang, berbicara tentang dirimu kepada orang lain (kelompok, bentukan, selera). Orang menggolongkanmu dari pakaianmu: apakah mencerminkan ketenangan dan akal, atau tamasykh (berlagak syaikh) dan rahbanah, atau tashabbi (berlagak kekanak-kanakan) dan cinta tampil.",
+      "Nasihatnya: ambil pakaian yang memperindah dan tidak memburukkan, tidak menjadi bahan omongan atau celaan. Jika bertujuan memuliakan ilmu dan didasari niat baik, pakaian dapat menjadi ibadah dan sarana menunjukkan kebenaran kepada manusia."
+    ],
+    dasar: "Hlm. 20–21: jangan larut dalam kemewahan; pilih pakaian yang memperindah, tidak jadi bahan omongan; niat baik menjadikannya qurbah.",
     penerapan: [
-      "Berpakaian bersih, rapi, dan sopan tanpa harus bermerek mahal.",
-      "Batasi belanja gaya hidup yang hanya demi gengsi.",
-      "Gunakan uang untuk hal yang menambah kemampuan: buku, kursus, atau sedekah."
+      "Berpakaianlah rapi dan pantas, tanpa bermewah atau mengundang omongan. (Dasar: ‘ambil pakaian yang memperindahmu dan tidak memburukkanmu’.)",
+      "Niatkan berpakaian baik untuk memuliakan ilmu yang kamu bawa, bukan untuk pamer. (Dasar: ‘dengan niat baik pakaian menjadi qurbah’.)",
+      "Kurangi kenyamanan berlebihan yang melemahkan semangat belajar, misalnya boros untuk gaya hidup. (Dasar: ‘tana'um melembekkan tabiat dan melemaskan saraf’.)"
     ],
-    coba: "Pilih pakaian yang paling sederhana tapi rapi untuk dipakai belajar hari ini."
+    coba: "Hari ini, pilih pakaian yang pantas dan sederhana, lalu niatkan untuk memuliakan ilmu.",
+    perlu: ["Hukum jenis pakaian tertentu (hlm. 21, sesudah kalimat ‘fa iyyaka tsumma iyyaka min libasit tashabbi…’) sengaja tidak diringkas; baca langsung di kitab dan tanyakan kepada ahli ilmu.", "Terjemahan ‘tamasykh’, ‘rahbanah’, ‘tashabbi’, ‘zayy al-'ajam’ belum ditinjau ahli bahasa.", "Kata ‘putih’ dalam ucapan Umar diterjemahkan harfiah; makna ‘rapi/bersih’ tidak ditambahkan karena tidak disebut kitab."]
   },
   {
     no: 11, bab: 1, ar: "الْإِعْرَاضُ عَنْ مَجَالِسِ اللَّغْوِ", id: "Menjauhi majelis yang sia-sia", hal: "22",
-    ringkas: "Jangan duduk di tempat orang membicarakan kemungkaran atau mengolok-olok. Ikut hadir bisa dianggap merestui dan merusak martabat penuntut ilmu serta ilmu itu sendiri.",
     kutipan: [
-      { ar: "الْإِعْرَاضُ عَنْ مَجَالِسِ اللَّغْوِ", la: "Al-i'radh 'an majalisil laghw.", arti: "Berpaling dari majelis yang sia-sia.", sumber: "Judul adab dalam kitab" }
+      { h: 22, ar: "لَا تَطَأْ بِسَاطَ مَنْ يَغْشَوْنَ فِي نَادِيهِمُ الْمُنْكَرَ، وَيَهْتِكُونَ أَسْتَارَ الْأَدَبِ، مُتَغَابِيًا عَنْ ذَلِكَ؛ فَإِنْ فَعَلْتَ ذَلِكَ؛ فَإِنَّ جِنَايَتَكَ عَلَى الْعِلْمِ وَأَهْلِهِ عَظِيمَةٌ", la: "La tatha' bisatha man yaghsyauna fi nadihimul munkar, wa yahtikuna astaral adab, mutaghabiyan 'an dzalik; fa in fa'alta dzalik, fa inna jinayataka 'alal 'ilmi wa ahlihi 'azhimah.", arti: "Janganlah engkau menginjak hamparan (menghadiri majelis) orang-orang yang di perkumpulan mereka dilakukan kemungkaran dan yang mengoyak tirai adab, sambil berpura-pura tidak tahu. Jika engkau melakukannya, maka kejahatanmu terhadap ilmu dan ahlinya sangat besar.", sumber: "Kalimat pengarang." }
     ],
+    intisari: [
+      "Pengarang melarang penuntut ilmu menghadiri perkumpulan yang di dalamnya dilakukan kemungkaran dan dirobeknya tirai adab, sambil pura-pura tidak tahu.",
+      "Ia menegaskan: bila itu dilakukan, ‘kejahatanmu terhadap ilmu dan ahlinya sangat besar’."
+    ],
+    dasar: "Hlm. 22: larangan menghadiri perkumpulan yang melakukan kemungkaran dan merobek adab.",
     penerapan: [
-      "Keluar dari grup chat yang isinya ghibah, olok-olok, atau konten tidak pantas.",
-      "Saat nongkrong mulai membicarakan aib orang, alihkan topik atau pamit dengan baik.",
-      "Pilih teman yang mengajak belajar dan beramal."
+      "Keluar dari grup chat atau komunitas yang isinya kemungkaran atau melanggar adab. (Dasar: ‘jangan menginjak hamparan mereka’.)",
+      "Bila nongkrong berubah menjadi ghibah atau olok-olok, pamitlah dengan baik. (Dasar: ‘merobek tirai adab’.)",
+      "Pilih lingkungan yang menjaga adab dan menambah ilmu. (Dasar: ‘kejahatan terhadap ilmu dan ahlinya’.)"
     ],
-    coba: "Tinjau satu grup atau akun yang sering membuang waktumu, lalu keluar atau bisukan."
+    coba: "Tinjau satu grup atau lingkungan yang sering melanggar adab, lalu keluar atau kurangi keterlibatanmu.",
+    perlu: ["Kitab menyebut kemungkaran dan hilangnya adab secara umum; contoh penerapan (grup chat, nongkrong) adalah penafsiran penyusun, bukan dari kitab."]
   },
   {
-    no: 12, bab: 1, ar: "الْإِعْرَاضُ عَنِ الْهَيْشَاتِ", id: "Menjauhi kegaduhan dan keributan", hal: "22-23",
-    ringkas: "Hindari keramaian, keributan, dan fitnah yang tidak jelas ujungnya. Kegaduhan menyibukkan hati dan bertentangan dengan adab menuntut ilmu. Orang yang terseret ke dalamnya mudah ikut menyebarkan kabar tanpa kejelasan.",
+    no: 12, bab: 1, ar: "الْإِعْرَاضُ عَنِ الْهَيْشَاتِ", id: "Menjauhi keributan dan kekacauan (haisyat)", hal: "22–23",
     kutipan: [
-      { ar: "الْإِعْرَاضُ عَنِ الْهَيْشَاتِ", la: "Al-i'radh 'anil haisyat.", arti: "Berpaling dari kegaduhan dan keributan.", sumber: "Judul adab dalam kitab" }
+      { h: 22, ar: "التَّصَوُّنُ مِنَ اللَّغَطِ وَالْهَيْشَاتِ؛ فَإِنَّ الْغَلَطَ تَحْتَ اللَّغَطِ، وَهَذَا يُنَافِي أَدَبَ الطَّلَبِ", la: "At-tashawwunu minal laghathi wal haisyat; fa innal ghalatha tahtal laghath, wa hadza yunafi adabath thalab.", arti: "Menjaga diri dari keributan (laghath) dan kekacauan (haisyat); sebab kekeliruan ada di bawah keributan, dan ini bertentangan dengan adab menuntut ilmu.", sumber: "Kalimat pengarang." }
     ],
+    intisari: [
+      "Pengarang meminta penuntut ilmu menjaga diri dari hiruk-pikuk (laghath) dan haisyat; sebab kekeliruan terjadi di balik keributan, dan itu bertentangan dengan adab menuntut ilmu.",
+      "Ia menyertakan kisah yang disebut penulis ‘Al-Wasith fi Udaba' Syinqith’ (dinukil dari ‘Mu'jam al-Ma'ajim’) untuk menjelaskan arti haisyat: menurut Al-Qamus haisyah adalah fitnah (kekacauan), dan ‘tidak ada qishash dalam haisyat’, yaitu pada korban dalam kekacauan yang pembunuhnya tidak diketahui (hlm. 22–23)."
+    ],
+    dasar: "Hlm. 22–23: ‘kekeliruan ada di bawah keributan’ dan penjelasan makna haisyat.",
     penerapan: [
-      "Tahan diri untuk tidak ikut meramaikan polemik yang sedang viral sebelum jelas faktanya.",
-      "Jangan menyebarkan kabar yang belum diverifikasi.",
-      "Pilih tempat belajar yang tenang dan tidak menyeret ke pertikaian."
+      "Hindari ikut dalam keributan dan adu mulut yang riuh, termasuk di kolom komentar. (Dasar: tashawwun minal laghath.)",
+      "Pilih tempat belajar yang tenang agar tidak salah paham dan salah tangkap. (Dasar: ‘kekeliruan di bawah keributan’.)",
+      "Bila situasi memanas, tunda pembahasan sampai suasana tenang. (Dasar: laghath bertentangan dengan adab thalab.)"
     ],
-    coba: "Sebelum membagikan berita yang memancing emosi, tunggu satu jam dan periksa sumbernya."
+    coba: "Sebelum ikut meramaikan perdebatan riuh, tunda satu jam dan tanyakan apakah itu menambah ilmu.",
+    perlu: ["‘Laghath’ dan ‘haisyat’ diterjemahkan ringkas; makna ‘haisyat’ mengikuti penjelasan kitab dari Al-Qamus dan kisah pada hlm. 22–23 tidak diringkas utuh.", "Penerapan tentang kolom komentar/media sosial adalah penafsiran penyusun masa kini, bukan dari kitab."]
   },
   {
-    no: 13, bab: 1, ar: "التَّحَلِّي بِالرِّفْقِ", id: "Bersikap lemah lembut", hal: "23",
-    ringkas: "Biasakan tutur kata yang lembut dan hindari kata-kata kasar. Ucapan yang lembut menjinakkan hati yang sedang keras, dan dalil tentang hal ini sangat banyak dalam Al-Qur'an dan sunnah.",
+    no: 13, bab: 1, ar: "التَّحَلِّي بِالرِّفْقِ", id: "Berhias dengan kelembutan (rifq)", hal: "23",
     kutipan: [
-      { ar: "الْتَزِمِ الرِّفْقَ فِي الْقَوْلِ، مُجْتَنِبًا الْكَلِمَةَ الْجَافِيَةَ", la: "Iltazimir rifqa fil qaul, mujtaniban al-kalimatal jafiyah.", arti: "Biasakan lemah lembut dalam ucapan, dan jauhilah kata-kata yang kasar.", sumber: "Kalimat dari kitab" }
+      { h: 23, ar: "الْتَزِمِ الرِّفْقَ فِي الْقَوْلِ؛ مُجْتَنِبًا الْكَلِمَةَ الْجَافِيَةَ؛ فَإِنَّ الْخِطَابَ اللَّيِّنَ يَتَأَلَّفُ النُّفُوسَ النَّاشِزَةَ", la: "Iltazimir rifqa fil qaul; mujtaniban al-kalimatal jafiyah; fa innal khithabal layyina yata'allafun nufusan nasyizah.", arti: "Biasakan lemah lembut dalam ucapan, menjauhi kata yang kasar; sebab tutur kata yang lembut melunakkan (menjinakkan) jiwa-jiwa yang membangkang.", sumber: "Kalimat pengarang." }
     ],
+    intisari: [
+      "Pengarang menyuruh berpegang pada kelembutan dalam ucapan dan menjauhi kata-kata kasar, sebab ucapan yang lembut dapat menjinakkan jiwa yang membangkang.",
+      "Ia menambahkan bahwa dalil-dalil Al-Qur'an dan sunnah tentang ini sangat banyak."
+    ],
+    dasar: "Hlm. 23: ‘iltazimir rifq fil qaul, mujtaniban al-kalimatal jafiyah’.",
     penerapan: [
-      "Saat menasihati, pilih waktu dan kata yang tidak mempermalukan orang di depan umum.",
-      "Tulis pesan dan komentar dengan nada yang sopan, bahkan ketika berbeda pendapat.",
-      "Kepada orang tua dan guru, gunakan nada yang paling halus."
+      "Saat menasihati, pilih kata yang lembut dan tidak mempermalukan. (Dasar: menjauhi kalimat kasar.)",
+      "Tulis pesan dan komentar dengan nada sopan meski berbeda pendapat. (Dasar: rifq fil qaul.)",
+      "Kepada orang tua dan guru, gunakan nada yang paling halus. (Dasar: tutur lembut menjinakkan jiwa.)"
     ],
-    coba: "Sebelum membalas pesan yang membuatmu kesal, tarik napas dan tulis ulang dengan lebih lembut."
+    coba: "Sebelum membalas pesan yang membuatmu kesal, tarik napas dan tulis ulang dengan lebih lembut.",
+    perlu: ["‘Nasyizah’ diterjemahkan sebagai ‘membangkang’; belum ditinjau ahli bahasa."]
   },
   {
-    no: 14, bab: 1, ar: "التَّأَمُّلُ", id: "Merenung dan berpikir mendalam", hal: "23",
-    ringkas: "Biasakan merenungkan sebelum berbicara dan sebelum menjawab: apa tujuannya, siapa yang mendengar, dan apa maksud pertanyaan itu. Dengan merenung, jawaban lebih tepat dan tidak asal bicara.",
+    no: 14, bab: 1, ar: "التَّأَمُّلُ", id: "Merenung (ta'ammul)", hal: "23",
     kutipan: [
-      { ar: "مَنْ تَأَمَّلَ أَدْرَكَ", la: "Man ta'ammala adraka.", arti: "Siapa yang merenung dengan dalam, ia akan memahami.", sumber: "Ungkapan yang dikutip dalam kitab" }
+      { h: 23, ar: "فَإِنَّ مَنْ تَأَمَّلَ أَدْرَكَ، وَقِيلَ: تَأَمَّلْ تُدْرِكْ", la: "Fa inna man ta'ammala adrak, wa qila: ta'ammal tudrik.", arti: "Sebab siapa yang merenung, ia memahami; dan dikatakan: renungkanlah, niscaya engkau memahami.", sumber: "Kalimat pengarang dan ungkapan yang ia kutip." }
     ],
+    intisari: [
+      "Pengarang meminta penuntut ilmu berhias dengan perenungan. Saat berbicara, renungkan apa yang akan dibicarakan dan apa manfaatnya; jaga ungkapan dan penyampaian tanpa mempersulit (ta'annut) atau berlagak pandai (tahadzluq).",
+      "Saat bermudzakarah (berdiskusi ilmu), renungkan bagaimana memilih bentuk yang sesuai dengan makna yang dimaksud. Saat ditanya, renungkan bagaimana memahami pertanyaan agar tidak mengandung dua kemungkinan makna."
+    ],
+    dasar: "Hlm. 23: renungkan sebelum bicara, saat mudzakarah, dan saat memahami pertanyaan.",
     penerapan: [
-      "Setelah membaca satu halaman, tutup buku dan ringkas isinya dengan kata sendiri.",
-      "Saat ditanya, jeda sebentar dan pastikan paham maksud pertanyaannya sebelum menjawab.",
-      "Sediakan waktu hening beberapa menit tanpa gawai setiap hari."
+      "Sebelum berbicara di kelas atau diskusi, tanyakan: apa tujuan dan manfaat ucapanku? (Dasar: ‘bimadza tatakallam, wa ma 'aidatuhu’.)",
+      "Saat ditanya, pastikan paham maksud pertanyaannya sebelum menjawab. (Dasar: ‘kaifa tafham as-su'al’.)",
+      "Setelah belajar, ringkas isinya dengan kata sendiri agar benar-benar dipahami. (Dasar: ‘man ta'ammala adrak’.)"
     ],
-    coba: "Setelah belajar hari ini, tulis tiga kalimat tentang apa yang baru kamu pahami."
+    coba: "Setelah belajar hari ini, tulis tiga kalimat tentang apa yang baru kamu pahami.",
+    perlu: ["‘Ta'annut’ dan ‘tahadzluq’ diterjemahkan ringkas; belum ditinjau ahli bahasa.", "Penerapan ‘meringkas dengan kata sendiri’ adalah usulan penyusun, bukan perintah kitab."]
   },
   {
-    no: 15, bab: 1, ar: "الثَّبَاتُ وَالتَّثَبُّتُ", id: "Teguh dan berhati-hati", hal: "23",
-    ringkas: "Kesabaran dan keteguhan dalam menerima pelajaran dan menempuh jam-jam belajar di hadapan guru adalah kunci. Ilmu tidak datang sekaligus, dan orang yang teguh akhirnya tumbuh.",
+    no: 15, bab: 1, ar: "الثَّبَاتُ وَالتَّثَبُّتُ", id: "Keteguhan dan ketelitian (tsabat dan tatsabbut)", hal: "23",
     kutipan: [
-      { ar: "مَنْ ثَبَتَ نَبَتَ", la: "Man tsabata nabata.", arti: "Siapa yang teguh, ia akan tumbuh.", sumber: "Ungkapan yang dikutip dalam kitab" }
+      { h: 23, ar: "تَحَلَّ بِالثَّبَاتِ وَالتَّثَبُّتِ، لَا سِيَّمَا فِي الْمُلِمَّاتِ وَالْمُهِمَّاتِ، وَمِنْهُ: الصَّبْرُ وَالثَّبَاتُ فِي التَّلَقِّي، وَطَيُّ السَّاعَاتِ فِي الطَّلَبِ عَلَى الْأَشْيَاخِ؛ فَإِنَّ مَنْ ثَبَتَ نَبَتَ", la: "Tahalla bits tsabati wat tatsabbut, la siyyama fil mulimmati wal muhimmat, wa minhu: ash-shabru wats tsabatu fit talaqqi, wa thayyus sa'ati fith thalabi 'alal asyyakh; fa inna man tsabata nabata.", arti: "Berhiaslah dengan keteguhan dan ketelitian (tatsabbut), terutama dalam perkara-perkara berat dan penting; di antaranya: sabar dan teguh dalam menerima pelajaran, serta ‘melipat jam-jam’ (menghabiskan waktu) dalam belajar kepada para syaikh; sebab siapa yang teguh, ia tumbuh.", sumber: "Kalimat pengarang." }
     ],
+    intisari: [
+      "Pengarang meminta penuntut ilmu berhias dengan tsabat (keteguhan) dan tatsabbut, terutama pada saat sulit dan urusan penting.",
+      "Termasuk di dalamnya: sabar dan teguh dalam menerima pelajaran (talaqqi), dan menghabiskan jam-jam dalam belajar kepada para syaikh; sebab ‘siapa yang teguh, ia tumbuh’."
+    ],
+    dasar: "Hlm. 23: sabar dan teguh dalam talaqqi; menghabiskan waktu belajar kepada para syaikh.",
     penerapan: [
-      "Tetapkan jadwal belajar kecil yang konsisten, misalnya 20 menit setiap hari, daripada belajar lama tetapi jarang.",
-      "Saat bosan atau lambat paham, lanjutkan dulu. Jangan berhenti di tengah.",
-      "Catat kemajuan mingguan supaya terlihat pertumbuhannya."
+      "Tetapkan jam belajar kecil yang konsisten (misalnya 20 menit setiap hari). (Dasar: ash-shabr wats tsabat fit talaqqi.)",
+      "Hadiri dan simak pelajaran sampai selesai meski jenuh. (Dasar: ‘thayyus sa'at’ dalam belajar.)",
+      "Dalam perkara penting, pastikan dulu kebenarannya sebelum bertindak. (Dasar: tatsabbut.)"
     ],
-    coba: "Tetapkan satu kebiasaan belajar 15 menit dan lakukan tujuh hari berturut-turut."
+    coba: "Tetapkan satu kebiasaan belajar 15 menit dan lakukan selama tujuh hari berturut-turut.",
+    perlu: ["‘At-tatsabbut’ bisa bermakna ‘meneguhkan diri’ atau ‘memastikan/meneliti’; di sini diterjemahkan ‘ketelitian’ dan perlu diperiksa.", "Catatan kaki (1) pada hlm. 23 (‘hiya duwaibbah’) tidak jelas kaitannya dari gambar PDF dan tidak dimuat."]
   },
   {
-    no: 16, bab: 2, ar: "كَيْفِيَّةُ الطَّلَبِ وَمَرَاتِبُهُ", id: "Cara dan tahapan menuntut ilmu", hal: "25-26",
-    ringkas: "Belajar harus bertahap dan berdasar: kuasai dasar dari ringkasan yang matang, pelajari dengan guru yang mantap ilmunya, jangan lompat ke kitab besar sebelum fondasi kuat, dan jangan berpindah-pindah tanpa alasan. Catat faedah dan kaidah ilmiah, serta bersungguh-sungguh sampai tingkat yang lebih tinggi.",
+    no: 16, bab: 2, ar: "كَيْفِيَّةُ الطَّلَبِ وَمَرَاتِبُهُ", id: "Cara dan tingkatan menuntut ilmu", hal: "25–26",
     kutipan: [
-      { ar: "مَنْ لَمْ يُتْقِنِ الْأُصُولَ حُرِمَ الْوُصُولَ", la: "Man lam yutqinil ushul hurimal wushul.", arti: "Siapa yang tidak menguasai dasar-dasarnya, ia terhalang sampai ke tujuan.", sumber: "Ungkapan yang dikutip dalam kitab" },
-      { ar: "وَقُرْآنًا فَرَقْنَاهُ لِتَقْرَأَهُ عَلَى النَّاسِ عَلَىٰ مُكْثٍ وَنَزَّلْنَاهُ تَنزِيلًا", la: "Wa qur'anan faraqnahu litaqra'ahu 'alan nasi 'ala mukthin wa nazzalnahu tanzila.", arti: "Dan Al-Qur'an itu Kami turunkan berangsur-angsur agar kamu membacakannya perlahan-lahan kepada manusia, dan Kami menurunkannya bertahap.", sumber: "QS. Al-Isra': 106" }
+      { h: 25, ar: "مَنْ لَمْ يُتْقِنِ الْأُصُولَ حُرِمَ الْوُصُولَ", la: "Man lam yutqinil ushula hurimal wushul.", arti: "Siapa yang tidak menguasai dasar-dasarnya, ia terhalang untuk sampai (kepada tujuan).", sumber: "Ungkapan yang dikutip kitab (cat. kaki 1)." },
+      { h: 25, ar: "وَمَنْ رَامَ الْعِلْمَ جُمْلَةً ذَهَبَ عَنْهُ جُمْلَةً", la: "Wa man ramal 'ilma jumlatan dzahaba 'anhu jumlah.", arti: "Siapa menginginkan ilmu sekaligus, ilmu itu pergi darinya sekaligus.", sumber: "Ungkapan yang dikutip kitab (cat. kaki 2)." },
+      { h: 25, ar: "ازْدِحَامُ الْعِلْمِ فِي السَّمْعِ مَضَلَّةُ الْفَهْمِ", la: "Izdihamul 'ilmi fis sam'i madhallatul fahm.", arti: "Berjejalnya ilmu di pendengaran adalah tempat tersesatnya pemahaman.", sumber: "‘Wa qila aidhan’ (dikatakan pula), dikutip kitab (cat. kaki 3)." },
+      { h: 25, ar: "وَقُرْآنًا فَرَقْنَاهُ لِتَقْرَأَهُ عَلَى النَّاسِ عَلَىٰ مُكْثٍ وَنَزَّلْنَاهُ تَنزِيلًا", la: "Wa qur'anan faraqnahu litaqra'ahu 'alan nasi 'ala mukthin wa nazzalnahu tanzila.", arti: "Dan Al-Qur'an itu Kami turunkan berangsur-angsur agar engkau membacakannya kepada manusia perlahan-lahan, dan Kami menurunkannya bertahap.", sumber: "Ayat (kitab). Nomor ayat (QS. Al-Isra': 106) tambahan penyusun." }
     ],
+    intisari: [
+      "Pengarang menegaskan: untuk setiap bidang yang dipelajari harus ada ta'shil dan ta'sis (pembentukan dasar), dengan menguasai pokoknya dan ringkasannya (mukhtashar) pada seorang syaikh yang mantap (mutqin), bukan hanya belajar sendiri, dan dilakukan secara bertahap.",
+      "Enam hal yang harus diperhatikan (hlm. 26): (1) menghafal ringkasan dalam bidang itu; (2) mengokohkannya pada syaikh yang mantap; (3) tidak sibuk dengan kitab-kitab tebal dan tulisan yang terpisah-pisah sebelum menguasai dan menguatkan dasarnya; (4) tidak berpindah dari satu ringkasan ke yang lain tanpa alasan, karena itu termasuk dhajar (gelisah/bosan); (5) menangkap faedah dan kaidah-kaidah ilmiah; (6) mengumpulkan jiwa untuk menuntut ilmu dan meningkat di dalamnya hingga mampu ‘menyerap’ kitab-kitab tebal dengan bekal yang kokoh.",
+      "Kitab juga menyebut pendapat Ibnul ‘Arabi Al-Maliki (bukan pendapat pengarang sendiri): jangan mencampur dua ilmu dalam pengajaran, dan dahulukan bahasa Arab, syair, dan hitung sebelum Al-Qur'an.",
+      "Bagian ini berlanjut setelah hlm. 26 dan belum dimuat."
+    ],
+    dasar: "Hlm. 25–26: dasar dikuasai dulu; enam hal yang harus dijaga.",
     penerapan: [
-      "Mulai dari buku ringkas dan dasar sebelum membaca rujukan tebal.",
-      "Pilih satu bidang dan selesaikan dulu sebelum pindah ke bidang lain.",
-      "Catat kaidah dan faedah penting di satu buku catatan yang rutin kamu ulang."
+      "Tentukan satu ringkasan dasar untuk bidang yang sedang dipelajari dan tuntaskan dulu. (Dasar: no. 1 dan 3.)",
+      "Cari guru untuk menguatkan hafalan dan pemahamanmu; jangan hanya belajar sendiri. (Dasar: no. 2.)",
+      "Jangan berganti ringkasan karena bosan; ganti hanya bila ada alasan jelas. (Dasar: no. 4.)"
     ],
-    coba: "Tulis daftar tiga topik dasar yang akan kamu kuasai lebih dulu bulan ini."
+    coba: "Tulis satu bidang yang sedang kamu pelajari dan satu ringkasan dasar yang akan kamu tuntaskan lebih dulu.",
+    perlu: ["‘Dhajar’ dan ‘madhallah’ diterjemahkan ringkas; belum ditinjau ahli bahasa.", "Pendapat Ibnul ‘Arabi hanya disebut ringkas; baca lengkap di kitab hlm. 26.", "Butir ini berlanjut setelah hlm. 26 dan belum diperiksa."]
   }
 ];
 
-/* ---- Penyimpanan kemajuan (opsional, aman jika diblokir) ---- */
-const KUNCI = "hilyah-sudah";
-function muat() { try { return new Set(JSON.parse(localStorage.getItem(KUNCI) || "[]")); } catch (e) { return new Set(); } }
-function simpan(s) { try { localStorage.setItem(KUNCI, JSON.stringify([...s])); } catch (e) {} }
-const sudah = muat();
+/* ---------------- Penyimpanan lokal (opsional) ---------------- */
+const KUNCI = "hilyah-sudah", KUNCI_PREF = "hilyah-baca";
+function bacaLS(k, awal) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : awal; } catch (e) { return awal; } }
+function tulisLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+const sudah = new Set(bacaLS(KUNCI, []));
+const UKURAN = [22, 26, 32, 40];
+const pref = Object.assign({ ukuran: 1, la: true, arti: true }, bacaLS(KUNCI_PREF, {}));
 
-const daftar = document.getElementById("daftar");
-const cari = document.getElementById("cari");
-const progres = document.getElementById("progres");
-const btnBuka = document.getElementById("btn-buka");
+const app = document.getElementById("app");
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 
-function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
-
-function kartu(a) {
+/* ---------------- Isi satu adab (dipakai daftar & mode baca) ---------------- */
+function isiAdab(a, baca) {
   const k = a.kutipan.map(q => `
     <div class="kutipan">
       <p class="arab" lang="ar">${q.ar}</p>
-      <p class="latin">${esc(q.la)}</p>
-      <p class="arti">${esc(q.arti)}</p>
-      <div class="sumber">${esc(q.sumber)}</div>
+      <div class="sumber">Teks kitab, hlm. ${q.h}. ${esc(q.sumber)}</div>
+      <div class="draf">
+        <div class="blok-la"><div class="k">Transliterasi (draf penyusun)</div><p class="la">${esc(q.la)}</p></div>
+        <div class="blok-arti"><div class="k">Terjemahan (draf penyusun)</div><p>${esc(q.arti)}</p></div>
+      </div>
     </div>`).join("");
-  const p = a.penerapan.map(x => `<li>${esc(x)}</li>`).join("");
+  const ring = a.intisari.map(x => `<p>${esc(x)}</p>`).join("");
+  const pen = a.penerapan.map(x => `<li>${esc(x)}</li>`).join("");
+  const perlu = a.perlu.length ? `
+    <div class="perlu"><b>Perlu pemeriksaan</b>
+      <ul>${a.perlu.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
   const ok = sudah.has(a.no);
   return `
-  <details class="adab" data-no="${a.no}">
-    <summary>
-      <span class="no">${a.no}</span>
-      <span class="judul-blok">
-        <div class="id">${esc(a.id)}</div>
-        <div class="ar" lang="ar">${a.ar}</div>
-      </span>
-      <span class="centang" aria-label="${ok ? "Sudah dipraktikkan" : ""}">${ok ? "✓" : ""}</span>
-    </summary>
-    <div class="isi">
-      <div class="label">Kutipan</div>
-      ${k}
-      <div class="label">Intisari</div>
-      <p>${esc(a.ringkas)}</p>
-      <div class="label">Penerapan sehari-hari</div>
-      <ul>${p}</ul>
-      <div class="praktik"><b>Coba hari ini:</b> ${esc(a.coba)}</div>
-      <button class="tandai" type="button" data-tandai="${a.no}" aria-pressed="${ok}">${ok ? "Sudah dipraktikkan ✓" : "Tandai sudah dipraktikkan"}</button>
-      <div class="hal">Rujukan: kitab Hilyah Thalib al-'Ilm, hlm. ${a.hal}</div>
+    <div class="blok"><span class="label l-kitab">Teks kitab (Arab)</span>${k}</div>
+    <div class="blok"><span class="label l-ringkas">Intisari (ringkasan penyusun dari kitab)</span>${ring}</div>
+    <div class="blok"><span class="label l-praktik">Penerapan praktis (usulan penyusun, bukan dari kitab)</span>
+      <div class="dasar">${esc(a.dasar)}</div>
+      <ul class="poin">${pen}</ul>
+      <div class="coba"><b>Tantangan harian:</b> ${esc(a.coba)}</div>
     </div>
-  </details>`;
+    ${perlu}
+    <button class="tandai" type="button" data-tandai="${a.no}" aria-pressed="${ok}">${ok ? "Sudah dipraktikkan ✓" : "Tandai sudah dipraktikkan"}</button>
+    <div class="hal">Rujukan: kitab Hilyah Thalib al-'Ilm, hlm. ${esc(a.hal)} (nomor cetak).</div>
+    ${baca ? "" : `<a class="tautan-baca" href="#/baca/${a.no}">Buka di mode baca →</a>`}`;
 }
 
-function render() {
-  const q = cari.value.trim().toLowerCase();
-  const cocok = ADAB.filter(a => !q || [a.id, a.ringkas, a.coba, a.penerapan.join(" "), a.kutipan.map(x => x.la + " " + x.arti).join(" ")].join(" ").toLowerCase().includes(q));
-  if (!cocok.length) { daftar.innerHTML = '<div class="kosong">Tidak ada adab yang cocok.</div>'; }
-  else {
-    let html = "", babSekarang = 0;
-    for (const a of cocok) {
-      if (a.bab !== babSekarang) { babSekarang = a.bab; html += `<div class="bab">${BAB[a.bab]}</div>`; }
-      html += kartu(a);
-    }
-    daftar.innerHTML = html;
+/* ---------------- Daftar ---------------- */
+let kata = "";
+function renderDaftar() {
+  const q = kata.trim().toLowerCase();
+  const cocok = ADAB.filter(a => !q || [a.id, a.dasar, a.coba, a.intisari.join(" "), a.penerapan.join(" "), a.kutipan.map(x => x.la + " " + x.arti).join(" ")].join(" ").toLowerCase().includes(q));
+  let html = "", bab = 0;
+  for (const a of cocok) {
+    if (a.bab !== bab) { bab = a.bab; html += `<div class="bab" id="bab-${bab}">${BAB[bab]}</div>`; }
+    const ok = sudah.has(a.no);
+    html += `
+    <details class="adab" data-no="${a.no}" id="adab-${a.no}">
+      <summary>
+        <span class="no">${a.no}</span>
+        <span class="judul-blok"><div class="id">${esc(a.id)}</div><div class="ar" lang="ar">${a.ar}</div></span>
+        <span class="centang" aria-label="${ok ? "Sudah dipraktikkan" : ""}">${ok ? "✓" : ""}</span>
+      </summary>
+      <div class="isi-wadah">${isiAdab(a, false)}</div>
+    </details>`;
   }
-  progres.textContent = `Sudah dipraktikkan: ${sudah.size} dari ${ADAB.length} adab`;
+  if (!cocok.length) html = '<div class="kosong">Tidak ada adab yang cocok.</div>';
+  document.getElementById("daftar").innerHTML = html;
+  document.getElementById("progres").textContent = `Sudah dipraktikkan: ${sudah.size} dari ${ADAB.length} adab`;
 }
 
-daftar.addEventListener("click", (e) => {
+function halamanDaftar() {
+  app.innerHTML = `
+    <header class="atas">
+      <p class="judul-arab" lang="ar">حِلْيَةُ طَالِبِ الْعِلْمِ</p>
+      <h1>Adab Penuntut Ilmu</h1>
+      <p>Pembelajaran pilihan dari kitab <i>Hilyah Thalib al-'Ilm</i> karya Bakr bin Abdullah Abu Zaid</p>
+    </header>
+    <div class="cakupan"><b>Belum versi lengkap.</b> Situs ini baru memuat sebagian isi kitab (hlm. 9–26 menurut nomor cetak). Bab dan butir lain belum dimuat.</div>
+    <details class="verifikasi">
+      <summary>Status pemeriksaan isi</summary>
+      <ul>
+        <li><b>Teks Arab kitab:</b> dicocokkan dengan gambar PDF halaman 9–26. Pemeriksaan ini oleh penyusun, bukan ahli; harakat mengikuti cetakan sejauh terbaca.</li>
+        <li><b>Transliterasi dan terjemahan:</b> draf penyusun, belum ditinjau ustadz/ahli bahasa Arab. Bagian yang meragukan ditandai <i>Perlu pemeriksaan</i>.</li>
+        <li><b>Intisari:</b> ringkasan yang hanya memuat hal yang tertulis di kitab; bukan terjemahan kata per kata.</li>
+        <li><b>Penerapan dan tantangan harian:</b> usulan penyusun yang ditautkan pada pernyataan kitab (lihat ‘Dasar’); bukan isi kitab.</li>
+        <li>Nomor ayat Al-Qur'an adalah tambahan penyusun; kitab hanya mengutip teks ayatnya.</li>
+      </ul>
+    </details>
+    <div class="alat">
+      <input id="cari" type="search" placeholder="Cari adab (mis. niat, sabar, sederhana)" aria-label="Cari adab">
+      <button class="btn" id="btn-buka" type="button">Buka semua</button>
+      <a class="btn" style="text-decoration:none" href="#/baca/1">Mulai membaca</a>
+    </div>
+    <div class="chips"><a href="#/" data-bab="1">Bab 1</a><a href="#/" data-bab="2">Bab 2</a></div>
+    <div class="progres" id="progres"></div>
+    <div id="daftar"></div>
+    ${kaki()}`;
+  const cari = document.getElementById("cari");
+  cari.value = kata;
+  cari.addEventListener("input", () => { kata = cari.value; renderDaftar(); });
+  document.getElementById("btn-buka").addEventListener("click", (e) => {
+    const semua = [...document.querySelectorAll("details.adab")];
+    const buka = semua.some(d => !d.open);
+    semua.forEach(d => d.open = buka);
+    e.target.textContent = buka ? "Tutup semua" : "Buka semua";
+  });
+  document.querySelectorAll(".chips a").forEach(c => c.addEventListener("click", (e) => {
+    e.preventDefault();
+    const el = document.getElementById("bab-" + c.dataset.bab);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+  renderDaftar();
+}
+
+/* ---------------- Mode baca ---------------- */
+function halamanBaca(no) {
+  const i = ADAB.findIndex(a => a.no === no);
+  if (i < 0) { location.hash = "#/"; return; }
+  const a = ADAB[i], sebelum = ADAB[i - 1], sesudah = ADAB[i + 1];
+  document.documentElement.style.setProperty("--arab-ukuran", UKURAN[pref.ukuran] + "px");
+  const nav = (atas) => `
+    <div class="baca-nav">
+      <a class="btn" style="text-decoration:none${sebelum ? "" : ";visibility:hidden"}" href="#/baca/${sebelum ? sebelum.no : a.no}">‹ ${sebelum ? "Adab " + sebelum.no : ""}</a>
+      <a class="btn" style="text-decoration:none" href="#/">Daftar</a>
+      <span class="tengah">Adab ${a.no} dari ${ADAB.length}</span>
+      <a class="btn" style="text-decoration:none${sesudah ? "" : ";visibility:hidden"}" href="#/baca/${sesudah ? sesudah.no : a.no}">${sesudah ? "Adab " + sesudah.no : ""} ›</a>
+    </div>`;
+  app.innerHTML = `
+    <div class="mode-baca ${pref.la ? "" : "sembunyi-la"} ${pref.arti ? "" : "sembunyi-arti"}" id="baca">
+      <div class="baca-atas">
+        ${nav()}
+        <div class="baca-opsi">
+          <span>Ukuran Arab:</span>
+          <button class="btn" id="kecil" type="button" aria-label="Kecilkan huruf Arab">A−</button>
+          <button class="btn" id="besar" type="button" aria-label="Besarkan huruf Arab">A+</button>
+          <label><input type="checkbox" id="o-la" ${pref.la ? "checked" : ""}> Transliterasi</label>
+          <label><input type="checkbox" id="o-arti" ${pref.arti ? "checked" : ""}> Terjemahan</label>
+        </div>
+      </div>
+      <div class="baca-judul">
+        <div class="bb">${esc(BAB[a.bab])}</div>
+        <div class="ar" lang="ar">${a.ar}</div>
+        <div class="id">${a.no}. ${esc(a.id)}</div>
+      </div>
+      <div class="isi-wadah">${isiAdab(a, true)}</div>
+      <div style="margin-top:18px">${nav()}</div>
+      ${kaki()}
+    </div>`;
+  const ubahUkuran = (d) => {
+    pref.ukuran = Math.max(0, Math.min(UKURAN.length - 1, pref.ukuran + d));
+    tulisLS(KUNCI_PREF, pref);
+    document.documentElement.style.setProperty("--arab-ukuran", UKURAN[pref.ukuran] + "px");
+    document.getElementById("kecil").disabled = pref.ukuran === 0;
+    document.getElementById("besar").disabled = pref.ukuran === UKURAN.length - 1;
+  };
+  document.getElementById("kecil").onclick = () => ubahUkuran(-1);
+  document.getElementById("besar").onclick = () => ubahUkuran(1);
+  ubahUkuran(0);
+  const baca = document.getElementById("baca");
+  document.getElementById("o-la").onchange = (e) => { pref.la = e.target.checked; baca.classList.toggle("sembunyi-la", !pref.la); tulisLS(KUNCI_PREF, pref); };
+  document.getElementById("o-arti").onchange = (e) => { pref.arti = e.target.checked; baca.classList.toggle("sembunyi-arti", !pref.arti); tulisLS(KUNCI_PREF, pref); };
+  window.scrollTo(0, 0);
+}
+
+function kaki() {
+  return `<footer class="kaki">
+    <p><b>Cakupan:</b> pembelajaran pilihan, bukan versi lengkap <i>Hilyah Thalib al-'Ilm</i>; baru hlm. 9–26 (nomor cetak). Nomor halaman mengacu ke cetakan Muassasah ar-Risalah (1422 H) pada PDF yang dipakai.</p>
+    <p>Teks Arab diambil dari kitab. Transliterasi dan terjemahan adalah draf penyusun. Intisari, penerapan, dan tantangan harian ditulis ulang dengan kata sendiri. Sebelum dihafalkan atau dibagikan, cocokkan dengan kitab atau tanyakan kepada ustadz.</p>
+    <p>Konvensi transliterasi: ' untuk hamzah dan 'ain; dh = ض; th = ط; zh = ظ; ts = ث; dz = ذ; sy = ش; kh = خ; gh = غ; q = ق.</p>
+  </footer>`;
+}
+
+/* ---------------- Penandaan "sudah dipraktikkan" ---------------- */
+document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-tandai]");
   if (!b) return;
   const no = Number(b.dataset.tandai);
-  const buka = new Set([...document.querySelectorAll("details.adab[open]")].map(d => d.dataset.no));
   if (sudah.has(no)) sudah.delete(no); else sudah.add(no);
-  simpan(sudah);
-  render();
-  document.querySelectorAll("details.adab").forEach(d => { if (buka.has(d.dataset.no)) d.open = true; });
+  tulisLS(KUNCI, [...sudah]);
+  b.setAttribute("aria-pressed", sudah.has(no));
+  b.textContent = sudah.has(no) ? "Sudah dipraktikkan ✓" : "Tandai sudah dipraktikkan";
+  const d = document.getElementById("adab-" + no);
+  if (d) d.querySelector(".centang").textContent = sudah.has(no) ? "✓" : "";
+  const p = document.getElementById("progres");
+  if (p) p.textContent = `Sudah dipraktikkan: ${sudah.size} dari ${ADAB.length} adab`;
 });
 
-cari.addEventListener("input", render);
-btnBuka.addEventListener("click", () => {
-  const semua = [...document.querySelectorAll("details.adab")];
-  const adaTertutup = semua.some(d => !d.open);
-  semua.forEach(d => d.open = adaTertutup);
-  btnBuka.textContent = adaTertutup ? "Tutup semua" : "Buka semua";
-});
-
-render();
+/* ---------------- Rute ---------------- */
+function rute() {
+  const m = location.hash.match(/^#\/baca\/(\d+)$/);
+  if (m) halamanBaca(Number(m[1])); else halamanDaftar();
+}
+window.addEventListener("hashchange", rute);
+rute();
 </script>
 </body>
 </html>
